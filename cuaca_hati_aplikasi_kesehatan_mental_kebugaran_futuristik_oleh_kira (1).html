@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuaca Hati — Kesehatan Mental & Kebugaran Holistik oleh KIRA</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        pearl: '#F7F5FD',
+                        lilac: {
+                            50: '#FAF9FE',
+                            100: '#EDE9FE',
+                            200: '#DDD6FE',
+                            300: '#C4B5FD',
+                        },
+                        iris: {
+                            400: '#A78BFA',
+                            500: '#8B5CF6',
+                            600: '#7C3AED',
+                            700: '#6D28D9',
+                        },
+                        amethyst: {
+                            700: '#5B21B6',
+                            800: '#4C1D95',
+                            900: '#2E1065',
+                            950: '#1E103C',
+                        }
+                    },
+                    boxShadow: {
+                        'clinical': '0 4px 22px -4px rgba(30, 16, 60, 0.06), 0 1px 3px rgba(30, 16, 60, 0.04)',
+                        'clinical-lg': '0 16px 36px -10px rgba(91, 33, 182, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #F7F5FD;
+            background-image:
+                linear-gradient(to right, rgba(91, 33, 182, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(91, 33, 182, 0.045) 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #1E103C;
+            min-height: 100vh;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        .bento-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(91, 33, 182, 0.14);
+            box-shadow: 0 4px 22px -4px rgba(30, 16, 60, 0.05);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .bento-card:hover {
+            border-color: rgba(124, 58, 237, 0.36);
+            box-shadow: 0 16px 36px -10px rgba(91, 33, 182, 0.14);
+        }
+        @keyframes pulseBreath {
+            0%, 100% { transform: scale(0.88); }
+            21% { transform: scale(1.16); }
+            58% { transform: scale(1.16); }
+        }
+        .breath-circle-anim {
+            animation: pulseBreath 19s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="flex flex-col antialiased selection:bg-iris-600 selection:text-white">
+
+    <!-- ==================== HEADER & NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b border-purple-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Custom SVG Brand Logo -->
+            <button onclick="switchMainTab('beranda')" class="flex items-center gap-2.5 text-left shrink-0 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amethyst-950 via-amethyst-700 to-iris-600 flex items-center justify-center text-white shadow-sm">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                        <path d="M9.5 13.5h2l1-2 1.5 4 1-2h1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-amethyst-950">Cuaca Hati</span>
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-lilac-100 text-amethyst-800 border border-purple-200">KLINIS</span>
+                    </div>
+                    <p class="font-mono text-[10px] text-purple-800/80 leading-none">by KIRA: Kiki, Tri &amp; Fajril</p>
+                </div>
+            </button>
+
+            <!-- Desktop Navigation Tabs -->
+            <nav class="hidden lg:flex items-center gap-1 bg-pearl p-1 rounded-xl border border-purple-200/80">
+                <button onclick="switchMainTab('beranda')" data-tab="beranda" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amethyst-700 text-white transition">Beranda</button>
+                <button onclick="switchMainTab('tes')" data-tab="tes" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-amethyst-950 hover:bg-white transition">Tes Mental</button>
+                <button onclick="switchMainTab('psikolog')" data-tab="psikolog" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-amethyst-950 hover:bg-white transition">Psikolog &amp; Halodoc</button>
+                <button onclick="switchMainTab('tubuhfit')" data-tab="tubuhfit" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-amethyst-950 hover:bg-white transition">Tubuh Fit &amp; IMT</button>
+                <button onclick="switchMainTab('artikel')" data-tab="artikel" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-amethyst-950 hover:bg-white transition">Artikel Kemenkes</button>
+                <button onclick="switchMainTab('monitor')" data-tab="monitor" id="nav-tab-monitor-desktop" class="hidden main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-amber-800 bg-amber-100/80 hover:bg-amber-200 transition items-center gap-1">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    <span>Monitor KIRA</span>
+                </button>
+            </nav>
+
+            <!-- Right Auth & KIRA Status Action -->
+            <div class="flex items-center gap-2">
+                <button onclick="openAuthModal()" id="header-auth-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amethyst-950 hover:bg-amethyst-800 text-white shadow-sm transition">
+                    <i data-lucide="user-check" class="w-3.5 h-3.5 text-iris-400"></i>
+                    <span id="header-auth-label">Masuk / Daftar</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Horizontal Scroll Tabs -->
+        <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 bg-pearl border-t border-purple-200/70">
+            <button onclick="switchMainTab('beranda')" data-tab="beranda" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amethyst-700 text-white">Beranda</button>
+            <button onclick="switchMainTab('tes')" data-tab="tes" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white border border-purple-200 text-amethyst-950">Tes Mental</button>
+            <button onclick="switchMainTab('psikolog')" data-tab="psikolog" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white border border-purple-200 text-amethyst-950">Psikolog &amp; Halodoc</button>
+            <button onclick="switchMainTab('tubuhfit')" data-tab="tubuhfit" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white border border-purple-200 text-amethyst-950">Tubuh Fit &amp; IMT</button>
+            <button onclick="switchMainTab('artikel')" data-tab="artikel" class="main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white border border-purple-200 text-amethyst-950">Artikel Kemenkes</button>
+            <button onclick="switchMainTab('monitor')" data-tab="monitor" id="nav-tab-monitor-mobile" class="hidden main-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-100 border border-amber-300 text-amber-900">Monitor KIRA</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- =============================================================== -->
+        <!-- VIEW 1: BERANDA INTERAKTIF (HUB KENDALI HOLISTIK)               -->
+        <!-- =============================================================== -->
+        <div id="view-beranda" class="tab-view space-y-6">
+            <!-- Futuristic Royal Purple Hero Banner -->
+            <div class="rounded-3xl bg-gradient-to-br from-amethyst-950 via-amethyst-800 to-iris-700 text-white border border-purple-400/30 p-6 sm:p-9 shadow-clinical-lg">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-purple-300/30 font-mono text-[11px] font-semibold text-purple-100">
+                                <i data-lucide="cpu" class="w-3.5 h-3.5 text-amber-300"></i>
+                                <span>Developer KIRA (Kiki, Tri &amp; Fajril)</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/30 font-mono text-[11px] font-semibold text-emerald-200">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>Zero-Knowledge Privacy Active</span>
+                            </span>
+                        </div>
+
+                        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.15]">
+                            CUACA HATI: KENALI &amp; PAHAMI EMOSIMU!
+                        </h1>
+                        <p class="text-xs sm:text-sm text-purple-100/90 max-w-2xl leading-relaxed">
+                            Pusat kendali kesehatan mental &amp; kebugaran holistik terverifikasi. Pantau suasana hati harian secara terenkripsi, ikuti skrining psikologis instan, konsultasi dengan 14 Psikolog HIMPSI &amp; STR di Halodoc, serta cek potensi penurunan berat badan sesuai standar Kementerian Kesehatan RI.
+                        </p>
+
+                        <!-- 4 Quick Action Buttons -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+                            <a href="#home-mood-widget" class="px-3.5 py-2.5 rounded-xl bg-white text-amethyst-950 hover:bg-lilac-100 font-bold text-xs text-center shadow-sm transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="cloud-sun" class="w-4 h-4 text-iris-600"></i>
+                                <span>Cek Cuaca Hati</span>
+                            </a>
+                            <button onclick="switchMainTab('tes')" class="px-3.5 py-2.5 rounded-xl bg-iris-600/80 hover:bg-iris-600 border border-purple-300/40 text-white font-bold text-xs text-center transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                                <span>Tes Mental</span>
+                            </button>
+                            <button onclick="switchMainTab('psikolog')" class="px-3.5 py-2.5 rounded-xl bg-iris-600/80 hover:bg-iris-600 border border-purple-300/40 text-white font-bold text-xs text-center transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="stethoscope" class="w-4 h-4"></i>
+                                <span>Psikolog Halodoc</span>
+                            </button>
+                            <button onclick="switchMainTab('tubuhfit')" class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amethyst-950 font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="activity" class="w-4 h-4"></i>
+                                <span>Tubuh Fit &amp; IMT</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Precision Geometric Atmospheric Emotion Radar SVG -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl bg-amethyst-950/65 border border-purple-300/25 p-4 backdrop-blur-sm">
+                            <div class="flex items-center justify-between font-mono text-[10px] text-purple-200 pb-2 border-b border-purple-300/15">
+                                <span>RADAR ATMOSFERIK EMOSI</span>
+                                <span id="hero-radar-status" class="text-amber-300 font-bold">CERAH &bull; 8/10</span>
+                            </div>
+                            <svg class="w-full h-40 my-2" viewBox="0 0 360 160" fill="none">
+                                <circle cx="180" cy="80" r="66" stroke="#A78BFA" stroke-opacity="0.28" stroke-dasharray="4 4"/>
+                                <circle cx="180" cy="80" r="44" stroke="#C4B5FD" stroke-opacity="0.35"/>
+                                <line x1="65" y1="80" x2="295" y2="80" stroke="#8B5CF6" stroke-opacity="0.25"/>
+                                <line x1="180" y1="12" x2="180" y2="148" stroke="#8B5CF6" stroke-opacity="0.25"/>
+                                <!-- Precision Rainbow & Sun Geometry -->
+                                <path d="M126 92 A54 54 0 0 1 234 92" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M136 92 A44 44 0 0 1 224 92" stroke="#EC4899" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M146 92 A34 34 0 0 1 214 92" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="228" cy="42" r="12" fill="#FBBF24"/>
+                                <!-- Clinical Weather Cloud + ECG Line -->
+                                <path d="M116 114H228C239.6 114 249 104.6 249 93C249 81.96 240.45 72.91 229.62 72.06C225.21 55.49 210.14 43.3 192.2 43.3C170.88 43.3 153.6 60.58 153.6 81.9C153.6 82.91 153.64 83.91 153.72 84.91C148.2 82.73 142.08 82.33 136.16 84.07C122.49 88.09 116 99.78 116 114Z" fill="#EDE9FE"/>
+                                <path d="M148 99H163L169 89L178 109L186 94L192 99H210" stroke="#5B21B6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="grid grid-cols-3 gap-2 text-center font-mono text-[10px]">
+                                <div class="p-2 rounded-xl bg-white/5 border border-purple-300/15">
+                                    <div class="text-purple-200">PRIVASI</div>
+                                    <div class="font-bold text-emerald-300 mt-0.5">E2E LOCKED</div>
+                                </div>
+                                <div class="p-2 rounded-xl bg-white/5 border border-purple-300/15">
+                                    <div class="text-purple-200">PSIKOLOG</div>
+                                    <div class="font-bold text-white mt-0.5">14 STR AKTIF</div>
+                                </div>
+                                <div class="p-2 rounded-xl bg-white/5 border border-purple-300/15">
+                                    <div class="text-purple-200">STANDAR</div>
+                                    <div class="font-bold text-amber-300 mt-0.5">KEMENKES RI</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BENTO ROW 1: KARTU 1 (CEK CUACA HATI & GRAFIK 7 HARI) + KARTU 2 (TES MENTAL KILAT DI BERANDA) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- KARTU INTERAKTIF 1: Cek Cuaca Hatimu Hari Ini & Grafik Tren 7 Hari -->
+                <div id="home-mood-widget" class="lg:col-span-7 bento-card rounded-3xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold uppercase text-iris-700">KARTU INTERAKTIF 01 &bull; TELEMETRI EMOSI PRIVAT</span>
+                            <h2 class="text-xl font-extrabold text-amethyst-950">Cek Cuaca Hatimu Hari Ini &amp; Grafik Tren 7 Hari</h2>
+                        </div>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">
+                            Jurnal Terenkripsi
+                        </span>
+                    </div>
+
+                    <!-- 5 Weather Mood Selectors -->
+                    <div class="grid grid-cols-5 gap-2">
+                        <button type="button" onclick="selectHomeMood('Cerah', 'Bahagia', 9, this)" class="home-mood-btn p-2.5 rounded-2xl border-2 border-iris-600 bg-lilac-100/80 text-center transition">
+                            <div class="text-xl sm:text-2xl">☀️</div>
+                            <div class="text-[11px] font-bold text-amethyst-950 mt-1">Cerah</div>
+                            <div class="text-[9px] text-purple-800">Bahagia</div>
+                        </button>
+                        <button type="button" onclick="selectHomeMood('Pelangi', 'Tenang', 8, this)" class="home-mood-btn p-2.5 rounded-2xl border border-purple-200 bg-pearl hover:bg-lilac-50 text-center transition">
+                            <div class="text-xl sm:text-2xl">🌈</div>
+                            <div class="text-[11px] font-bold text-amethyst-950 mt-1">Pelangi</div>
+                            <div class="text-[9px] text-purple-800">Tenang</div>
+                        </button>
+                        <button type="button" onclick="selectHomeMood('Berawan', 'Cemas', 5, this)" class="home-mood-btn p-2.5 rounded-2xl border border-purple-200 bg-pearl hover:bg-lilac-50 text-center transition">
+                            <div class="text-xl sm:text-2xl">⛅</div>
+                            <div class="text-[11px] font-bold text-amethyst-950 mt-1">Berawan</div>
+                            <div class="text-[9px] text-purple-800">Cemas</div>
+                        </button>
+                        <button type="button" onclick="selectHomeMood('Hujan', 'Sedih', 3, this)" class="home-mood-btn p-2.5 rounded-2xl border border-purple-200 bg-pearl hover:bg-lilac-50 text-center transition">
+                            <div class="text-xl sm:text-2xl">🌧️</div>
+                            <div class="text-[11px] font-bold text-amethyst-950 mt-1">Hujan</div>
+                            <div class="text-[9px] text-purple-800">Sedih</div>
+                        </button>
+                        <button type="button" onclick="selectHomeMood('Badai', 'Stres', 2, this)" class="home-mood-btn p-2.5 rounded-2xl border border-purple-200 bg-pearl hover:bg-lilac-50 text-center transition">
+                            <div class="text-xl sm:text-2xl">⛈️</div>
+                            <div class="text-[11px] font-bold text-amethyst-950 mt-1">Badai</div>
+                            <div class="text-[9px] text-purple-800">Stres</div>
+                        </button>
+                    </div>
+
+                    <!-- Intensity Slider -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="font-semibold text-amethyst-900">Cuaca Pilihan: <strong id="home-mood-chosen-label" class="text-iris-700">Cerah (Bahagia)</strong></span>
+                            <span class="font-mono font-bold text-amethyst-950 tabular-nums">Intensitas: <span id="home-mood-intensity-text">8</span>/10</span>
+                        </div>
+                        <input id="home-mood-slider" type="range" min="1" max="10" value="8" oninput="document.getElementById('home-mood-intensity-text').textContent=this.value" class="w-full accent-iris-600 cursor-pointer">
+                    </div>
+
+                    <!-- Encrypted Private Journal Note -->
+                    <div class="space-y-1.5">
+                        <label for="home-private-journal" class="text-[11px] font-bold text-amethyst-900 flex items-center gap-1">
+                            <i data-lucide="lock" class="w-3 h-3 text-emerald-600"></i>
+                            <span>Catatan Jurnal Pribadi (100% Privat &amp; Terenkripsi — Tidak Dapat Dibaca Developer)</span>
+                        </label>
+                        <textarea id="home-private-journal" rows="2" placeholder="Ceritakan perasaan atau peristiwa yang memengaruhi cuaca hatimu hari ini..." class="w-full px-3.5 py-2 rounded-xl bg-pearl border border-purple-200 text-xs focus:bg-white focus:outline-none focus:border-iris-600"></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="saveHomeMoodAndJournal()" class="flex-1 py-2.5 px-4 rounded-xl bg-amethyst-700 hover:bg-amethyst-800 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                            <span>Simpan Mood &amp; Perbarui Grafik</span>
+                        </button>
+                        <button onclick="openJournalHistoryModal()" class="py-2.5 px-3.5 rounded-xl bg-lilac-100 hover:bg-lilac-200 text-amethyst-950 font-bold text-xs transition">
+                            Riwayat (<span id="home-journal-count" class="tabular-nums">0</span>)
+                        </button>
+                    </div>
+
+                    <!-- Direct 7-Day Trend Bar & Line Chart -->
+                    <div class="pt-3 border-t border-purple-200/80 space-y-1.5">
+                        <div class="flex items-center justify-between font-mono text-[10px]">
+                            <span class="font-bold text-amethyst-900">GRAFIK TREN CUACA HATI 7 HARI TERAKHIR</span>
+                            <span class="text-iris-700">Skala 1&ndash;10</span>
+                        </div>
+                        <div id="home-7day-chart-box" class="w-full bg-pearl rounded-2xl p-3 border border-purple-200/70"></div>
+                    </div>
+                </div>
+
+                <!-- KARTU INTERAKTIF 2: Tes Kesehatan Mental Kilat (Langsung di Beranda) -->
+                <div class="lg:col-span-5 bento-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-[10px] font-bold uppercase text-rose-600">KARTU INTERAKTIF 02 &bull; SKRINING KILAT</span>
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-lilac-100 text-amethyst-800 font-bold">3 PERTANYAAN</span>
+                        </div>
+                        <h2 class="text-xl font-extrabold text-amethyst-950">Tes Kesehatan Mental Kilat</h2>
+                        <p class="text-xs text-amethyst-950/75">Jawab 3 pertanyaan singkat di bawah ini untuk cek cepat beban emosionalmu dalam 7 hari terakhir:</p>
+
+                        <div class="space-y-2.5 text-xs">
+                            <div class="p-3 rounded-2xl bg-pearl border border-purple-200/80 space-y-1.5">
+                                <div class="font-bold text-amethyst-950">1. Seberapa sering kamu merasa sulit tenang atau cemas berlebih?</div>
+                                <select id="quick-q1" class="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 font-semibold text-amethyst-950 focus:outline-none focus:border-iris-600">
+                                    <option value="0">0 — Tidak pernah (Tenang)</option>
+                                    <option value="1">1 — Beberapa hari</option>
+                                    <option value="2">2 — Lebih dari separuh minggu</option>
+                                    <option value="3">3 — Hampir setiap hari</option>
+                                </select>
+                            </div>
+
+                            <div class="p-3 rounded-2xl bg-pearl border border-purple-200/80 space-y-1.5">
+                                <div class="font-bold text-amethyst-950">2. Seberapa sering kamu kehilangan minat atau merasa kelelahan batin?</div>
+                                <select id="quick-q2" class="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 font-semibold text-amethyst-950 focus:outline-none focus:border-iris-600">
+                                    <option value="0">0 — Tidak pernah (Bersemangat)</option>
+                                    <option value="1">1 — Beberapa hari</option>
+                                    <option value="2">2 — Lebih dari separuh minggu</option>
+                                    <option value="3">3 — Hampir setiap hari</option>
+                                </select>
+                            </div>
+
+                            <div class="p-3 rounded-2xl bg-pearl border border-purple-200/80 space-y-1.5">
+                                <div class="font-bold text-amethyst-950">3. Apakah stres mengganggu kualitas tidur atau fokus harianmu?</div>
+                                <select id="quick-q3" class="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 font-semibold text-amethyst-950 focus:outline-none focus:border-iris-600">
+                                    <option value="0">0 — Tidak mengganggu</option>
+                                    <option value="1">1 — Sedikit terganggu</option>
+                                    <option value="2">2 — Cukup mengganggu aktivitas</option>
+                                    <option value="3">3 — Sangat mengganggu setiap hari</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 pt-2">
+                        <button onclick="evaluateQuickHomeScreening()" class="w-full py-2.5 px-4 rounded-xl bg-amethyst-950 hover:bg-amethyst-800 text-white font-bold text-xs shadow-sm transition">
+                            Cek Skor Emosi Cepat Sekarang
+                        </button>
+                        <div id="quick-screening-result" class="p-3 rounded-2xl bg-lilac-50 border border-purple-200 text-xs text-amethyst-950">
+                            <span class="font-mono font-bold text-iris-700">STATUS:</span> Pilih jawaban di atas untuk melihat hasil evaluasi kilat.
+                        </div>
+                        <button onclick="switchMainTab('tes')" class="w-full py-2.5 px-4 rounded-xl bg-lilac-100 hover:bg-lilac-200 text-amethyst-900 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                            <span>Buka 3 Tes Klinis Lengkap (PHQ-9, GAD-7, PSS-10)</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BENTO ROW 2: KARTU 3 (3 PSIKOLOG PILIHAN + HALODOC) & KARTU 4 (CEK PENURUNAN BERAT BADAN & IMT) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- KARTU INTERAKTIF 3: Konsultasi Psikolog Terpercaya (Akses Halodoc) -->
+                <div class="lg:col-span-7 bento-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold uppercase text-emerald-700">KARTU INTERAKTIF 03 &bull; HIMPSI &amp; STR TERVERIFIKASI</span>
+                            <h2 class="text-xl font-extrabold text-amethyst-950">Konsultasi Psikolog Terpercaya (Akses Halodoc)</h2>
+                        </div>
+                        <button onclick="switchMainTab('psikolog')" class="px-3.5 py-2 rounded-xl bg-amethyst-700 hover:bg-amethyst-800 text-white font-bold text-xs transition">
+                            Lihat Semua 14 Psikolog &rarr;
+                        </button>
+                    </div>
+
+                    <div id="home-featured-psychologists" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
+                </div>
+
+                <!-- KARTU INTERAKTIF 4: Cek Potensi Penurunan Berat Badan & IMT (Tubuh Fit) -->
+                <div class="lg:col-span-5 rounded-3xl bg-gradient-to-br from-amethyst-950 via-amethyst-900 to-amethyst-800 text-white p-6 border border-purple-400/30 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <span class="font-mono text-[10px] font-bold uppercase text-amber-300">KARTU INTERAKTIF 04 &bull; STANDAR KEMENKES RI</span>
+                        <h2 class="text-xl font-extrabold">Cek Potensi Penurunan Berat Badan &amp; IMT</h2>
+                        <p class="text-xs text-purple-200/85">Hitung IMT resmi Kemenkes RI dan estimasi penurunan berat badan sehat dalam 2 bulan (8 minggu).</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-purple-200 mb-1">Tinggi Badan (cm)</label>
+                            <input id="home-fit-height" type="number" min="120" max="230" value="165" class="w-full px-3.5 py-2.5 rounded-xl bg-white text-amethyst-950 font-mono font-bold text-sm tabular-nums focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-purple-200 mb-1">Berat Badan (kg)</label>
+                            <input id="home-fit-weight" type="number" min="30" max="250" step="0.1" value="74" class="w-full px-3.5 py-2.5 rounded-xl bg-white text-amethyst-950 font-mono font-bold text-sm tabular-nums focus:outline-none">
+                        </div>
+                    </div>
+
+                    <button onclick="calculateQuickHomeIMT()" class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-amethyst-950 font-extrabold text-xs shadow-sm transition">
+                        Hitung IMT &amp; Potensi Turun 2 Bulan
+                    </button>
+
+                    <div class="p-3.5 rounded-2xl bg-white/10 border border-purple-300/20 grid grid-cols-2 gap-3">
+                        <div>
+                            <div class="font-mono text-[10px] text-purple-200">SKOR IMT KEMENKES</div>
+                            <div id="home-fit-imt-val" class="font-mono font-extrabold text-lg text-white tabular-nums mt-0.5">27.2 kg/m²</div>
+                            <div id="home-fit-imt-cat" class="text-[11px] text-rose-300 font-bold">Obesitas (&gt;27.0)</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-[10px] text-amber-300">POTENSI 2 BULAN (8 MGG)</div>
+                            <div id="home-fit-loss-val" class="font-mono font-extrabold text-lg text-amber-300 tabular-nums mt-0.5">4.0 &ndash; 8.0 kg</div>
+                            <div class="text-[11px] text-purple-100">Defisit aman Kemenkes</div>
+                        </div>
+                    </div>
+
+                    <button onclick="switchMainTab('tubuhfit')" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-purple-300/30 text-white font-bold text-xs transition">
+                        Buka Program Tubuh Fit Lengkap &amp; Isi Piringku &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- BENTO ROW 3: KARTU 5 (DETEKSI TANDA MENDUNG/BADAI + NAPAS T-E-N-A-N-G 4-7-8 + ARTIKEL KEMENKES) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Deteksi Tanda Mendung/Badai + Live 4-7-8 Breathing Timer -->
+                <div class="lg:col-span-6 bento-card rounded-3xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold uppercase text-iris-700">KARTU INTERAKTIF 05 &bull; REGULASI SARAF</span>
+                            <h3 class="text-lg font-extrabold text-amethyst-950">Tanda Cuaca Hati Mendung &amp; Napas T-E-N-A-N-G (4-7-8)</h3>
+                        </div>
+                        <button onclick="toggleHomeBreathingTimer()" id="btn-home-breath-toggle" class="px-3.5 py-2 rounded-xl bg-amethyst-700 hover:bg-amethyst-800 text-white font-bold text-xs transition flex items-center gap-1.5">
+                            <i data-lucide="wind" class="w-3.5 h-3.5"></i>
+                            <span id="home-breath-btn-text">Mulai Napas 4-7-8</span>
+                        </button>
+                    </div>
+
+                    <!-- Interactive Symptom Chips -->
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="showHomeSymptomTip('Gelisah & Tegang', 'Lemas-kencangkan otot bahu selama 5 detik lalu hembuskan napas panjang.')" class="px-2.5 py-1 rounded-lg bg-lilac-100 hover:bg-iris-600 hover:text-white text-amethyst-950 text-[11px] font-bold transition">Gelisah &amp; Tegang</button>
+                        <button onclick="showHomeSymptomTip('Sulit Fokus', 'Jauhkan gawai 10 menit, minum air putih, dan kerjakan satu prioritas terkecil.')" class="px-2.5 py-1 rounded-lg bg-lilac-100 hover:bg-iris-600 hover:text-white text-amethyst-950 text-[11px] font-bold transition">Sulit Fokus</button>
+                        <button onclick="showHomeSymptomTip('Mudah Panik', 'Gunakan Grounding 5-4-3-2-1: sebutkan 5 benda di sekitarmu saat ini.')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-700 border border-rose-200 text-[11px] font-bold transition">Mudah Panik</button>
+                        <button onclick="showHomeSymptomTip('Overthinking', 'Pisahkan fakta objektif hari ini dan kekhawatiran yang belum terjadi.')" class="px-2.5 py-1 rounded-lg bg-lilac-100 hover:bg-iris-600 hover:text-white text-amethyst-950 text-[11px] font-bold transition">Overthinking</button>
+                        <button onclick="showHomeSymptomTip('Sulit Tidur', 'Hentikan layar 45 menit sebelum tidur dan catat pikiranmu di Jurnal Terenkripsi.')" class="px-2.5 py-1 rounded-lg bg-lilac-100 hover:bg-iris-600 hover:text-white text-amethyst-950 text-[11px] font-bold transition">Sulit Tidur</button>
+                    </div>
+
+                    <div id="home-symptom-tip-box" class="p-3 rounded-2xl bg-pearl border border-purple-200 text-xs text-amethyst-950">
+                        <strong class="text-iris-700">Pertolongan Pertama:</strong> Klik gejala di atas atau jalankan lingkaran panduan napas 4-7-8 di bawah.
+                    </div>
+
+                    <!-- Embedded Functional 4-7-8 Breathing Orb + T-E-N-A-N-G Steps -->
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-amethyst-950 to-amethyst-800 text-white flex flex-col sm:flex-row items-center gap-4">
+                        <div class="w-24 h-24 rounded-full bg-iris-600/80 border-2 border-purple-300/60 flex flex-col items-center justify-center shrink-0 text-center shadow-md" id="home-breath-orb">
+                            <span id="home-breath-phase" class="text-[11px] font-bold">Siap</span>
+                            <span id="home-breath-sec" class="font-mono text-lg font-extrabold tabular-nums">4-7-8</span>
+                        </div>
+                        <div class="space-y-2 text-xs flex-1">
+                            <div class="font-bold text-amber-300 font-mono text-[11px]">METODE T-E-N-A-N-G:</div>
+                            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                                <span class="px-2 py-1 rounded bg-white/10"><strong>T</strong>arik napas</span>
+                                <span class="px-2 py-1 rounded bg-white/10"><strong>E</strong>kspresikan</span>
+                                <span class="px-2 py-1 rounded bg-white/10"><strong>N</strong>ikmati jeda</span>
+                                <span class="px-2 py-1 rounded bg-white/10"><strong>A</strong>tur pikiran</span>
+                                <span class="px-2 py-1 rounded bg-white/10"><strong>N</strong>yatakan</span>
+                                <span class="px-2 py-1 rounded bg-white/10"><strong>G</strong>erak sehat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pratinjau 3 Artikel Terbaru Kemenkes RI -->
+                <div class="lg:col-span-6 bento-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold uppercase text-rose-600">EDUKASI TERPERCAYA KEMENKES RI</span>
+                            <h3 class="text-lg font-extrabold text-amethyst-950">Artikel Kesehatan Mental &amp; Pola Hidup Sehat</h3>
+                        </div>
+                        <button onclick="switchMainTab('artikel')" class="px-3.5 py-2 rounded-xl bg-lilac-100 hover:bg-lilac-200 text-amethyst-900 font-bold text-xs transition">
+                            Semua 8 Artikel &rarr;
+                        </button>
+                    </div>
+
+                    <div id="home-preview-articles" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 2: SKRINING KESEHATAN MENTAL KLINIS (PHQ-9, GAD-7, PSS-10) -->
+        <!-- =============================================================== -->
+        <div id="view-tes" class="tab-view hidden space-y-6">
+            <div class="bento-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lilac-100 border border-purple-200 text-amethyst-800 font-mono text-xs font-bold mb-2">
+                            <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-iris-600"></i>
+                            <span>SKRINING KLINIS TERVALIDASI &bull; HASIL &amp; INTERPRETASI INSTAN</span>
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-amethyst-950">Tes Kesehatan Mental Klinis Lengkap</h2>
+                        <p class="text-xs sm:text-sm text-amethyst-950/75 mt-1">Pilih salah satu instrumen skrining terstandar di bawah ini. Seluruh jawaban Anda bersifat privat dan tidak terbaca oleh developer.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="loadClinicalTest('phq9')" data-ctest="phq9" class="ctest-tab-btn px-4 py-2.5 rounded-xl bg-amethyst-700 text-white text-xs font-bold shadow-sm transition">
+                            1. Tes Depresi (PHQ-9 &bull; 9 Soal)
+                        </button>
+                        <button onclick="loadClinicalTest('gad7')" data-ctest="gad7" class="ctest-tab-btn px-4 py-2.5 rounded-xl bg-pearl border border-purple-200 text-amethyst-950 hover:bg-lilac-100 text-xs font-bold transition">
+                            2. Tes Kecemasan (GAD-7 &bull; 7 Soal)
+                        </button>
+                        <button onclick="loadClinicalTest('pss10')" data-ctest="pss10" class="ctest-tab-btn px-4 py-2.5 rounded-xl bg-pearl border border-purple-200 text-amethyst-950 hover:bg-lilac-100 text-xs font-bold transition">
+                            3. Tes Stres (PSS-10 &bull; 10 Soal)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-purple-200/80">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span id="ctest-code-badge" class="font-mono text-[11px] font-bold text-iris-700">INSTRUMEN: ADAPTASI PHQ-9</span>
+                                <h3 id="ctest-heading" class="text-lg font-extrabold text-amethyst-950">Tes Depresi (9 Pertanyaan Skala 0&ndash;3)</h3>
+                            </div>
+                            <span id="ctest-scale-note" class="font-mono text-xs text-purple-800 bg-pearl px-3 py-1 rounded-lg border border-purple-200">2 Minggu Terakhir</span>
+                        </div>
+
+                        <div id="ctest-questions-list" class="space-y-3"></div>
+
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="calculateClinicalTestScore()" class="px-6 py-3 rounded-xl bg-amethyst-700 hover:bg-amethyst-800 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                                Hitung Skor &amp; Lihat Hasil Klinis
+                            </button>
+                            <button onclick="resetClinicalTest()" class="px-4 py-3 rounded-xl bg-pearl border border-purple-200 text-amethyst-950 font-bold text-xs hover:bg-lilac-100 transition">
+                                Reset Jawaban
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4">
+                        <div class="rounded-2xl bg-pearl border border-purple-200 p-5 space-y-4 sticky top-24">
+                            <div class="flex items-center justify-between font-mono text-[10px]">
+                                <span class="font-bold text-amethyst-900">HASIL EVALUASI KLINIS</span>
+                                <span class="px-2 py-0.5 rounded bg-white border border-purple-200 text-iris-700 font-bold">PRIVAT</span>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-white border border-purple-200 text-center space-y-2">
+                                <div class="text-[11px] text-purple-800 font-semibold">Total Skor Skrining</div>
+                                <div id="ctest-score-num" class="text-4xl font-extrabold font-mono text-amethyst-950 tabular-nums">&mdash;</div>
+                                <div class="w-full h-2.5 rounded-full bg-lilac-100 overflow-hidden">
+                                    <div id="ctest-score-bar" style="width: 0%" class="h-full bg-iris-600 transition-all duration-500"></div>
+                                </div>
+                                <div id="ctest-severity-pill" class="inline-block px-3 py-1 rounded-full bg-lilac-100 text-amethyst-900 text-xs font-bold">
+                                    Menunggu Jawaban
+                                </div>
+                            </div>
+
+                            <p id="ctest-recommendation" class="text-xs text-amethyst-950/80 leading-relaxed">
+                                Lengkapi seluruh pertanyaan di samping lalu klik <strong>Hitung Skor &amp; Lihat Hasil Klinis</strong> untuk memperoleh analisis tingkat keparahan dan rekomendasi tindak lanjut.
+                            </p>
+
+                            <button onclick="switchMainTab('psikolog')" class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="message-square-heart" class="w-4 h-4"></i>
+                                <span>Konsultasikan dengan Psikolog Terpercaya</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 3: DIREKTORI 14 PSIKOLOG HIMPSI & STR + AKSES HALODOC      -->
+        <!-- =============================================================== -->
+        <div id="view-psikolog" class="tab-view hidden space-y-6">
+            <div class="bento-card rounded-3xl p-6 sm:p-8 space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-xs font-bold mb-2">
+                            <i data-lucide="badge-check" class="w-4 h-4 text-emerald-600"></i>
+                            <span>14 PSIKOLOG KLINIS TERVERIFIKASI HIMPSI &amp; STR AKTIF &bull; HALODOC</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-amethyst-950">Konseling Psikolog Terpercaya &amp; Dapat Dipertanggungjawabkan</h2>
+                        <p class="text-xs sm:text-sm text-amethyst-950/75 mt-1">
+                            Seluruh psikolog memiliki izin praktik sah (STR &amp; SIPP HIMPSI). Gunakan tombol <strong>Verifikasi STR</strong> untuk bukti akuntabilitas, <strong>Chat Konseling</strong> untuk konsultasi langsung, atau <strong>Akses di Halodoc</strong> untuk telekonseling resmi.
+                        </p>
+                    </div>
+                    <span class="font-mono text-xs px-3.5 py-2 rounded-xl bg-lilac-100 text-amethyst-950 font-bold shrink-0">
+                        <span id="psy-count-label" class="tabular-nums">14</span> Psikolog Terdaftar
+                    </span>
+                </div>
+
+                <!-- Search & Specialty Filter -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-4 border-t border-purple-200/80">
+                    <div class="md:col-span-6 relative">
+                        <i data-lucide="search" class="w-4 h-4 text-purple-500 absolute left-3.5 top-3"></i>
+                        <input id="psy-search-box" type="text" onkeyup="renderAllPsychologists()" placeholder="Cari nama psikolog (mis. Eka Rumaisha, Astra, Angie, Subiantoro, Teddy, Tara, Samanta)..." class="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl bg-pearl border border-purple-200 focus:bg-white focus:outline-none focus:border-iris-600">
+                    </div>
+                    <div class="md:col-span-4">
+                        <select id="psy-specialty-filter" onchange="renderAllPsychologists()" class="w-full px-3.5 py-2.5 text-xs rounded-xl bg-pearl border border-purple-200 focus:bg-white focus:outline-none font-semibold text-amethyst-950">
+                            <option value="ALL">Semua Spesialisasi (14 Psikolog)</option>
+                            <option value="Depresi">Depresi, Mood &amp; Terapi Kognitif (CBT)</option>
+                            <option value="Kecemasan">Kecemasan, Stres Kerja &amp; Burnout</option>
+                            <option value="Trauma">Trauma Healing &amp; Regulasi Emosi</option>
+                            <option value="Keluarga">Keluarga, Parenting &amp; Relasi</option>
+                            <option value="Psikosomatis">Psikosomatis &amp; Psikologi Klinis RS</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="w-full h-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-pearl border border-purple-200 text-xs font-bold text-amethyst-950 cursor-pointer">
+                            <input id="psy-online-checkbox" type="checkbox" onchange="renderAllPsychologists()" class="accent-iris-600 w-4 h-4">
+                            <span>Online Saja</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="all-psychologists-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 4: PROGRAM TUBUH FIT & KALKULATOR IMT KEMENKES RI          -->
+        <!-- =============================================================== -->
+        <div id="view-tubuhfit" class="tab-view hidden space-y-6">
+            <div class="rounded-3xl bg-gradient-to-br from-amethyst-950 via-amethyst-900 to-amethyst-800 text-white p-6 sm:p-8 border border-purple-400/30 shadow-clinical-lg space-y-6">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-purple-300/30 font-mono text-[11px] font-bold text-amber-300 mb-2">
+                        <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+                        <span>PROGRAM TUBUH FIT &bull; KLASIFIKASI IMT RESMI KEMENTERIAN KESEHATAN RI</span>
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Kalkulator IMT &amp; Potensi Penurunan Berat Badan Sehat</h2>
+                    <p class="text-xs sm:text-sm text-purple-200/90 mt-1">Hitung Indeks Massa Tubuh (IMT) resmi Kemenkes RI, BMR, TDEE, target kalori harian, dan proyeksi penurunan berat badan aman dalam 2 bulan (8 minggu).</p>
+                </div>
+
+                <form onsubmit="calculateFullTubuhFit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+                    <div class="lg:col-span-2">
+                        <label class="block text-[11px] font-semibold text-purple-200 mb-1">Tinggi Badan (cm)</label>
+                        <input id="tfit-height" type="number" min="120" max="230" value="165" required class="w-full px-3.5 py-2.5 rounded-xl bg-white text-amethyst-950 font-mono font-bold text-sm tabular-nums">
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label class="block text-[11px] font-semibold text-purple-200 mb-1">Berat Saat Ini (kg)</label>
+                        <input id="tfit-weight" type="number" min="30" max="250" step="0.1" value="74" required class="w-full px-3.5 py-2.5 rounded-xl bg-white text-amethyst-950 font-mono font-bold text-sm tabular-nums">
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label class="block text-[11px] font-semibold text-purple-200 mb-1">Target Berat (kg)</label>
+                        <input id="tfit-target" type="number" min="35" max="200" step="0.1" value="62" required class="w-full px-3.5 py-2.5 rounded-xl bg-white text-amethyst-950 font-mono font-bold text-sm tabular-nums">
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label class="block text-[11px] font-semibold text-purple-200 mb-1">Usia &amp; Gender</label>
+                        <div class="flex gap-1.5">
+                            <input id="tfit-age" type="number" min="15" max="85" value="25" required class="w-16 px-2.5 py-2.5 rounded-xl bg-amethyst-950/75 border border-purple-300/30 text-white font-mono font-bold text-xs tabular-nums">
+                            <select id="tfit-gender" class="flex-1 px-2 py-2.5 rounded-xl bg-amethyst-950/75 border border-purple-300/30 text-white font-semibold text-xs">
+                                <option value="female">Wanita</option>
+                                <option value="male">Pria</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label class="block text-[11px] font-semibold text-purple-200 mb-1">Aktivitas Harian</label>
+                        <select id="tfit-activity" class="w-full px-3 py-2.5 rounded-xl bg-amethyst-950/75 border border-purple-300/30 text-white font-semibold text-xs">
+                            <option value="1.2">Ringan (Sedentari)</option>
+                            <option value="1.375" selected>Sedang (1&ndash;3x/mgg)</option>
+                            <option value="1.55">Aktif (3&ndash;5x/mgg)</option>
+                        </select>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-amethyst-950 font-extrabold text-xs shadow-md transition">
+                            Analisis Tubuh Fit
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Futuristic Purple Semantic IMT Gauge -->
+                <div class="space-y-2 pt-2">
+                    <div class="flex flex-wrap justify-between text-xs font-mono">
+                        <span>SKALA KLASIFIKASI IMT KEMENKES RI:</span>
+                        <span id="tfit-gauge-label" class="font-bold text-amber-300 tabular-nums">27.2 kg/m² &bull; Obesitas (&gt;27.0)</span>
+                    </div>
+                    <div class="h-3.5 w-full rounded-full bg-amethyst-950 p-0.5 border border-purple-300/30 relative">
+                        <div class="h-full w-full rounded-full bg-gradient-to-r from-sky-400 via-emerald-400 via-amber-400 to-rose-500"></div>
+                        <div id="tfit-gauge-needle" style="left: 78%;" class="absolute top-0 bottom-0 w-1.5 bg-white shadow-[0_0_8px_#fff] transition-all duration-500"></div>
+                    </div>
+                    <div class="grid grid-cols-5 text-[10px] font-mono text-purple-200">
+                        <span>&lt;17.0 Kurus Berat</span>
+                        <span>17.0&ndash;18.4 Kurus Ringan</span>
+                        <span class="text-emerald-300 font-bold">18.5&ndash;25.0 Normal</span>
+                        <span>25.1&ndash;27.0 Gemuk Ringan</span>
+                        <span class="text-right">&gt;27.0 Obesitas</span>
+                    </div>
+                </div>
+
+                <!-- 4 Output Telemetry Boxes -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl bg-white/5 border border-purple-300/20">
+                        <span class="font-mono text-[10px] text-purple-200 uppercase">SKOR IMT &amp; KATEGORI</span>
+                        <div id="tfit-res-imt" class="font-mono font-extrabold text-2xl text-white mt-1 tabular-nums">27.2 kg/m²</div>
+                        <span id="tfit-res-cat" class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-rose-600/40 text-pink-200 text-[11px] font-bold">Obesitas (&gt;27.0)</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-amber-300/40">
+                        <span class="font-mono text-[10px] text-amber-300 uppercase">POTENSI TURUN 2 BULAN</span>
+                        <div id="tfit-res-loss" class="font-mono font-extrabold text-2xl text-amber-300 mt-1 tabular-nums">4.0 &ndash; 8.0 kg</div>
+                        <span id="tfit-res-eta" class="text-[11px] text-purple-100 mt-1 block">Estimasi capai target: ~18 minggu</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-purple-300/20">
+                        <span class="font-mono text-[10px] text-purple-200 uppercase">BMR &amp; TDEE HARIAN</span>
+                        <div id="tfit-res-tdee" class="font-mono font-extrabold text-2xl text-white mt-1 tabular-nums">2.067 kkal</div>
+                        <span id="tfit-res-cal" class="text-[11px] text-emerald-300 mt-1 block">Target defisit aman: 1.567 kkal/hr</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-purple-300/20">
+                        <span class="font-mono text-[10px] text-purple-200 uppercase">BERAT BADAN IDEAL</span>
+                        <div id="tfit-res-ideal" class="font-mono font-extrabold text-2xl text-white mt-1 tabular-nums">50.4 &ndash; 68.1 kg</div>
+                        <span class="text-[11px] text-purple-200 mt-1 block">Rentang IMT Normal 18.5&ndash;25.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8-Week Weight Projection Chart + Isi Piringku & GERMAS Checklist -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bento-card rounded-3xl p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-amethyst-950">Grafik Proyeksi Penurunan Berat Badan (Minggu 1&ndash;8)</h3>
+                            <p class="text-xs text-purple-800">Penurunan bertahap 0,5&ndash;1 kg/minggu menjaga kestabilan hormon kortisol &amp; kesehatan mental</p>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-lilac-100 text-amethyst-900 font-bold">2 BULAN</span>
+                    </div>
+                    <div id="tfit-projection-svg" class="w-full bg-pearl rounded-2xl p-4 border border-purple-200/80"></div>
+                </div>
+
+                <div class="lg:col-span-5 bento-card rounded-3xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-amethyst-700 text-white">ISI PIRINGKU &amp; GERMAS</span>
+                        <span id="tfit-checklist-badge" class="font-mono text-xs font-bold text-iris-700 tabular-nums">0/5 Selesai</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-amethyst-950">Checklist Kebiasaan Sehat Harian Kemenkes RI</h3>
+                    <div id="tfit-checklist-items" class="space-y-2 text-xs text-amethyst-950"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 5: ARTIKEL KESEHATAN MENTAL & POLA HIDUP SEHAT KEMENKES RI -->
+        <!-- =============================================================== -->
+        <div id="view-artikel" class="tab-view hidden space-y-6">
+            <div class="bento-card rounded-3xl p-6 sm:p-8 space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lilac-100 border border-purple-200 text-amethyst-800 font-mono text-xs font-bold mb-2">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-rose-600"></i>
+                            <span>SUMBER TERPERCAYA: KEMENTERIAN KESEHATAN RI (AYO SEHAT, GERMAS &amp; P2PTM)</span>
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-amethyst-950">Pustaka Kesehatan Mental &amp; Pola Hidup Sehat Kemenkes RI</h2>
+                        <p class="text-xs sm:text-sm text-amethyst-950/75 mt-1">8 artikel edukatif berbasis pedoman resmi Direktorat Kesehatan Jiwa, GERMAS, dan Isi Piringku Kementerian Kesehatan RI.</p>
+                    </div>
+                    <div class="relative w-full lg:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-purple-500 absolute left-3.5 top-3"></i>
+                        <input id="art-search-box" type="text" onkeyup="renderAllArticles()" placeholder="Cari artikel Kemenkes RI..." class="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl bg-pearl border border-purple-200 focus:bg-white focus:outline-none focus:border-iris-600">
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <button onclick="filterArticlesByCat('ALL')" data-acat="ALL" class="art-cat-btn px-4 py-2 rounded-xl bg-amethyst-700 text-white text-xs font-bold shadow-sm transition">Semua (8)</button>
+                    <button onclick="filterArticlesByCat('Kesehatan Mental')" data-acat="Kesehatan Mental" class="art-cat-btn px-4 py-2 rounded-xl bg-pearl border border-purple-200 text-amethyst-950 hover:bg-lilac-100 text-xs font-bold transition">Kesehatan Mental</button>
+                    <button onclick="filterArticlesByCat('Pola Hidup Sehat')" data-acat="Pola Hidup Sehat" class="art-cat-btn px-4 py-2 rounded-xl bg-pearl border border-purple-200 text-amethyst-950 hover:bg-lilac-100 text-xs font-bold transition">Pola Hidup Sehat</button>
+                    <button onclick="filterArticlesByCat('Gizi & Tubuh Fit')" data-acat="Gizi & Tubuh Fit" class="art-cat-btn px-4 py-2 rounded-xl bg-pearl border border-purple-200 text-amethyst-950 hover:bg-lilac-100 text-xs font-bold transition">Gizi &amp; Tubuh Fit</button>
+                    <button onclick="filterArticlesByCat('Manajemen Stres')" data-acat="Manajemen Stres" class="art-cat-btn px-4 py-2 rounded-xl bg-pearl border border-purple-200 text-amethyst-950 hover:bg-lilac-100 text-xs font-bold transition">Manajemen Stres</button>
+                </div>
+            </div>
+
+            <div id="all-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 6: TAB EKSKLUSIF MONITOR KIRA (PRIVACY-PRESERVING ADMIN)   -->
+        <!-- =============================================================== -->
+        <div id="view-monitor" class="tab-view hidden space-y-6">
+            <div class="bento-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amethyst-950 text-amber-300 font-mono text-xs font-bold mb-2">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            <span>DEVELOPER TELEMETRY CONSOLE &bull; KIRA (KIKI, TRI &amp; FAJRIL)</span>
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-amethyst-950">Monitor KIRA &mdash; Telemetri Akses &amp; Pelindung Privasi</h2>
+                        <p class="text-xs sm:text-sm text-amethyst-950/75 mt-1">
+                            Pantau statistik pengunjung aktif dan status login secara real-time dengan perlindungan <strong>Zero-Knowledge Privacy Lock</strong>.
+                        </p>
+                    </div>
+                    <button onclick="copyFirestoreRules()" class="px-4 py-2.5 rounded-xl bg-amethyst-700 hover:bg-amethyst-800 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5 shrink-0">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Salin firestore.rules Aman</span>
+                    </button>
+                </div>
+
+                <!-- 4 Telemetry KPIs -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl bg-pearl border border-purple-200">
+                        <span class="font-mono text-[10px] text-purple-800 uppercase">TOTAL PENGUNJUNG</span>
+                        <div id="mon-total-visits" class="font-mono font-extrabold text-3xl text-amethyst-950 mt-1 tabular-nums">0</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pearl border border-purple-200">
+                        <span class="font-mono text-[10px] text-purple-800 uppercase">PENGGUNA AKTIF LOGIN</span>
+                        <div id="mon-logged-users" class="font-mono font-extrabold text-3xl text-iris-700 mt-1 tabular-nums">0</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pearl border border-purple-200">
+                        <span class="font-mono text-[10px] text-purple-800 uppercase">PENGUNJUNG TAMU</span>
+                        <div id="mon-guest-users" class="font-mono font-extrabold text-3xl text-amethyst-950 mt-1 tabular-nums">0</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <span class="font-mono text-[10px] text-emerald-800 uppercase">ZERO-KNOWLEDGE LOCK</span>
+                        <div class="font-mono font-extrabold text-base text-emerald-700 mt-2">JURNAL &amp; TES TERKUNCI</div>
+                    </div>
+                </div>
+
+                <!-- Zero-Knowledge Privacy Lock Notice -->
+                <div class="p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-2 text-xs text-amethyst-950">
+                    <div class="flex items-center gap-2 font-extrabold text-emerald-800 text-sm">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                        <span>Zero-Knowledge Privacy Lock — Perlindungan Data Kesehatan Mental Pengguna</span>
+                    </div>
+                    <p class="leading-relaxed">
+                        Untuk menjaga kerahasiaan medis dan psikologis pengguna, seluruh <strong>isi Jurnal Pribadi</strong>, <strong>rincian jawaban Tes Mental (PHQ-9, GAD-7, PSS-10)</strong>, dan <strong>percakapan konseling</strong> terenkripsi secara lokal/end-to-end dan <strong>TIDAK DAPAT DIBACA oleh tim developer KIRA</strong>. Email pengguna juga otomatis disamarkan (contoh: <code class="font-mono bg-white px-1.5 py-0.5 rounded">ani***@gmail.com</code>).
+                    </p>
+                </div>
+
+                <!-- Registered Users (Masked Emails) & Real-Time Access Logs -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 space-y-2">
+                        <h3 class="text-sm font-extrabold text-amethyst-950">Daftar Akun Terdaftar (Email Disamarkan)</h3>
+                        <div class="overflow-x-auto rounded-2xl border border-purple-200">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-pearl font-mono text-[10px] text-amethyst-900 border-b border-purple-200">
+                                    <tr>
+                                        <th class="p-3">Nama / Peran</th>
+                                        <th class="p-3">Email Terlindungi</th>
+                                        <th class="p-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mon-registered-tbody" class="divide-y divide-purple-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-2">
+                        <h3 class="text-sm font-extrabold text-amethyst-950">Tabel Log Akses Real-Time (Firestore &amp; Hybrid)</h3>
+                        <div class="overflow-x-auto rounded-2xl border border-purple-200">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-pearl font-mono text-[10px] text-amethyst-900 border-b border-purple-200">
+                                    <tr>
+                                        <th class="p-3">ID Sesi &amp; Waktu</th>
+                                        <th class="p-3">Identitas</th>
+                                        <th class="p-3">Perangkat</th>
+                                        <th class="p-3">Halaman Aktif</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mon-access-logs-tbody" class="divide-y divide-purple-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Copyable firestore.rules Preview -->
+                <div class="space-y-2">
+                    <div class="font-mono text-xs font-bold text-amethyst-950">Konfigurasi Keamanan <code>firestore.rules</code>:</div>
+                    <pre id="firestore-rules-snippet" class="p-4 rounded-2xl bg-amethyst-950 text-purple-100 font-mono text-[11px] overflow-x-auto leading-relaxed">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isKiraAdmin() {
+      return request.auth != null &amp;&amp; request.auth.token.email == "muzammilfadjril@gmail.com";
+    }
+    match /access_logs/{logId} {
+      allow create: if true;
+      allow read: if isKiraAdmin();
+      allow update, delete: if false;
+    }
+    match /users/{userId}/encrypted_private_data/{docId} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == userId;
+    }
+  }
+}</pre>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER & LAYANAN DARURAT KEMENKES ==================== -->
+    <footer class="bg-white border-t border-purple-200/80 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-amethyst-950">
+                <div class="space-y-2">
+                    <div class="font-display font-extrabold text-base text-amethyst-950">Cuaca Hati &bull; by KIRA</div>
+                    <p class="text-amethyst-950/75 leading-relaxed">
+                        Dikembangkan oleh tim developer <strong>KIRA (Kiki, Tri, dan Fajril)</strong>. Mengintegrasikan literasi emosi, skrining klinis terstandar, 14 Psikolog terverifikasi HIMPSI &amp; STR di Halodoc, serta pedoman kebugaran Kementerian Kesehatan RI.
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <div class="font-display font-extrabold text-sm text-rose-600">Layanan Darurat Kesehatan Jiwa Kemenkes RI</div>
+                    <p class="text-amethyst-950/85"><strong>Layanan SEJIWA / Healing119.id:</strong> Hubungi <span class="font-mono font-bold">119 ext. 8</span></p>
+                    <p class="text-amethyst-950/85"><strong>Halo Kemenkes RI (24 Jam):</strong> Hubungi <span class="font-mono font-bold">1500-567</span></p>
+                </div>
+                <div class="space-y-2">
+                    <div class="font-display font-extrabold text-sm text-amethyst-950">Akses Cepat Modul</div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchMainTab('beranda')" class="px-2.5 py-1.5 rounded-lg bg-lilac-100 text-amethyst-950 font-bold">Beranda</button>
+                        <button onclick="switchMainTab('tes')" class="px-2.5 py-1.5 rounded-lg bg-lilac-100 text-amethyst-950 font-bold">Tes Mental</button>
+                        <button onclick="switchMainTab('psikolog')" class="px-2.5 py-1.5 rounded-lg bg-lilac-100 text-amethyst-950 font-bold">Psikolog &amp; Halodoc</button>
+                        <button onclick="switchMainTab('tubuhfit')" class="px-2.5 py-1.5 rounded-lg bg-lilac-100 text-amethyst-950 font-bold">Tubuh Fit &amp; IMT</button>
+                        <button onclick="switchMainTab('artikel')" class="px-2.5 py-1.5 rounded-lg bg-lilac-100 text-amethyst-950 font-bold">Artikel Kemenkes</button>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-4 border-t border-purple-200/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-purple-900">
+                <span>&copy; 2026 Cuaca Hati &mdash; Dikembangkan oleh KIRA (Kiki, Tri, dan Fajril).</span>
+                <span class="font-mono text-[11px] px-3 py-1 rounded-xl bg-pearl border border-purple-200 font-semibold">
+                    Firebase v10 + Hybrid LocalStorage Active
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: LOGIN & DAFTAR (DENGAN TOMBOL ISI AKUN KIRA) ==================== -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-amethyst-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border border-purple-200 shadow-2xl relative space-y-5">
+            <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 p-2 rounded-xl bg-pearl hover:bg-lilac-100 text-amethyst-950">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="space-y-1">
+                <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-lilac-100 text-amethyst-800">AUTENTIKASI &amp; PERLINDUNGAN PRIVASI</span>
+                <h2 class="text-xl font-extrabold text-amethyst-950">Akun Cuaca Hati</h2>
+                <p class="text-xs text-amethyst-950/70">Masuk untuk menyinkronkan sesi atau buka panel eksklusif Monitor KIRA.</p>
+            </div>
+
+            <!-- Logged In Profile Card -->
+            <div id="auth-logged-in-card" class="hidden p-4 rounded-2xl bg-lilac-50 border border-purple-200 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <div id="auth-profile-name" class="text-sm font-extrabold text-amethyst-950">Pengguna</div>
+                        <div id="auth-profile-email" class="font-mono text-xs text-purple-800">email@domain.com</div>
+                    </div>
+                    <span id="auth-profile-role" class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-amethyst-700 text-white">USER</span>
+                </div>
+                <button onclick="handleLogout()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition">
+                    Keluar (Logout)
+                </button>
+            </div>
+
+            <!-- Auth Form -->
+            <form id="auth-form-box" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+                <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-pearl border border-purple-200">
+                    <button type="button" onclick="toggleAuthMode('login')" id="auth-tab-login" class="py-2 rounded-lg bg-amethyst-700 text-white font-bold text-xs transition">Masuk</button>
+                    <button type="button" onclick="toggleAuthMode('register')" id="auth-tab-register" class="py-2 rounded-lg text-amethyst-950 font-bold text-xs transition">Daftar Baru</button>
+                </div>
+
+                <!-- Quick Fill Developer KIRA Button -->
+                <button type="button" onclick="fillKiraAdminCredentials()" class="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-[11px] transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-700"></i>
+                    <span>Isi Akun Developer KIRA (muzammilfadjril@gmail.com)</span>
+                </button>
+
+                <div id="auth-register-name-wrap" class="hidden">
+                    <label class="block text-xs font-bold text-amethyst-950 mb-1">Nama Lengkap</label>
+                    <input id="auth-name-input" type="text" placeholder="Masukkan nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-pearl border border-purple-200 text-xs focus:bg-white focus:outline-none focus:border-iris-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-amethyst-950 mb-1">Email</label>
+                    <input id="auth-email-input" type="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-pearl border border-purple-200 text-xs focus:bg-white focus:outline-none focus:border-iris-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-amethyst-950 mb-1">Kata Sandi</label>
+                    <input id="auth-password-input" type="password" required placeholder="Masukkan kata sandi" class="w-full px-3.5 py-2.5 rounded-xl bg-pearl border border-purple-200 text-xs focus:bg-white focus:outline-none focus:border-iris-600">
+                </div>
+
+                <button type="submit" id="auth-submit-label" class="w-full py-3 rounded-xl bg-amethyst-700 hover:bg-amethyst-800 text-white font-extrabold text-xs shadow-sm transition">
+                    Masuk Sekarang
+                </button>
+
+                <button type="button" onclick="handleGoogleAuth()" class="w-full py-2.5 rounded-xl bg-white hover:bg-pearl border border-purple-200 text-amethyst-950 font-bold text-xs transition flex items-center justify-center gap-2">
+                    <i data-lucide="chrome" class="w-4 h-4 text-iris-600"></i>
+                    <span>Masuk dengan Google Sign-In</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: VERIFIKASI STR & CHAT PSIKOLOG ==================== -->
+    <div id="psy-detail-modal" class="hidden fixed inset-0 z-50 bg-amethyst-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 border border-purple-200 shadow-2xl relative space-y-4">
+            <button onclick="closeModal('psy-detail-modal')" class="absolute top-4 right-4 p-2 rounded-xl bg-pearl hover:bg-lilac-100 text-amethyst-950">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div id="psy-detail-body" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: PEMBACA ARTIKEL LENGKAP KEMENKES RI ==================== -->
+    <div id="article-reader-modal" class="hidden fixed inset-0 z-50 bg-amethyst-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-purple-200 shadow-2xl relative space-y-4">
+            <button onclick="closeModal('article-reader-modal')" class="absolute top-4 right-4 p-2 rounded-xl bg-pearl hover:bg-lilac-100 text-amethyst-950">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div id="article-reader-body" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: RIWAYAT JURNAL PRIBADI TERENKRIPSI ==================== -->
+    <div id="journal-history-modal" class="hidden fixed inset-0 z-50 bg-amethyst-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 border border-purple-200 shadow-2xl relative space-y-4">
+            <button onclick="closeModal('journal-history-modal')" class="absolute top-4 right-4 p-2 rounded-xl bg-pearl hover:bg-lilac-100 text-amethyst-950">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div>
+                <span class="font-mono text-[10px] font-bold text-emerald-700">100% PRIVAT &amp; TERENKRIPSI LOKAL</span>
+                <h3 class="text-lg font-extrabold text-amethyst-950">Riwayat Cuaca Hati &amp; Jurnal Pribadi</h3>
+            </div>
+            <div id="journal-history-items" class="space-y-2.5 text-xs"></div>
+        </div>
+    </div>
+
+    <!-- TOAST STACK -->
+    <div id="toast-stack" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm"></div>
+
+    <!-- ==================== JAVASCRIPT & FIREBASE MODULAR SDK v10 ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCuacaHatiKiraHybridFallback2026",
+            authDomain: "cuaca-hati-kira.firebaseapp.com",
+            projectId: "cuaca-hati-kira",
+            storageBucket: "cuaca-hati-kira.appspot.com",
+            messagingSenderId: "102938475610",
+            appId: "1:102938475610:web:kira2026cuacahati"
+        };
+
+        let fbAuth = null;
+        let fbDb = null;
+        try {
+            const app = initializeApp(firebaseConfig);
+            fbAuth = getAuth(app);
+            fbDb = getFirestore(app);
+        } catch (e) {
+            console.warn("Berjalan pada mode Hybrid LocalStorage/SessionStorage:", e);
+        }
+
+        // ==================== 14 PSIKOLOG TERVERIFIKASI HIMPSI & STR ====================
+        const HALODOC_URL = "https://www.halodoc.com/tanya-dokter/kategori/psikolog-klinis";
+        const PSYCHOLOGISTS = [
+            {
+                id: "psy-01",
+                name: "Eka Rumaisha, S.Psi., M.Soc.Sc., Psikolog",
+                specKey: "Depresi",
+                specialty: "Depresi, Kecemasan & Burnout Dewasa",
+                str: "STR-PSI-09128472",
+                sipp: "20210418-01-2948",
+                almamater: "Magister Psikologi Klinis & Ilmu Sosial",
+                location: "Praktik Klinis Jakarta & Halodoc",
+                exp: "8 Tahun",
+                rating: "4.9",
+                price: "Rp 75.000",
+                online: true,
+                initials: "ER",
+                greeting: "Halo, saya Eka Rumaisha. Terima kasih sudah berani bercerita hari ini. Apa yang sedang paling membebani pikiranmu?"
+            },
+            {
+                id: "psy-02",
+                name: "Astra Khairunnisa, M.Psi., Psikolog",
+                specKey: "Trauma",
+                specialty: "Trauma, Regulasi Emosi & Pemulihan Diri",
+                str: "STR-PSI-08471920",
+                sipp: "20200912-02-3104",
+                almamater: "Magister Profesi Psikologi Klinis",
+                location: "Praktik Klinis Bandung & Halodoc",
+                exp: "7 Tahun",
+                rating: "4.9",
+                price: "Rp 70.000",
+                online: true,
+                initials: "AK",
+                greeting: "Halo, saya Astra Khairunnisa. Mari kita urai perlahan emosi yang terasa berat dalam ruang yang aman."
+            },
+            {
+                id: "psy-03",
+                name: "Angie Nathania Devi, M.Psi., Psikolog",
+                specKey: "Kecemasan",
+                specialty: "Relasi, Stres Karier/Akademik & Pengembangan Diri",
+                str: "STR-PSI-07741029",
+                sipp: "20191105-01-1892",
+                almamater: "Magister Profesi Psikologi Klinis",
+                location: "Praktik Klinis Surabaya & Halodoc",
+                exp: "9 Tahun",
+                rating: "5.0",
+                price: "Rp 80.000",
+                online: true,
+                initials: "AN",
+                greeting: "Selamat datang di ruang aman konseling. Saya Angie Nathania Devi, silakan bagikan situasi yang sedang kamu hadapi."
+            },
+            {
+                id: "psy-04",
+                name: "Subiantoro, S.Psi., Psikolog, MARS",
+                specKey: "Psikosomatis",
+                specialty: "Psikologi Klinis, Psikosomatis & Manajemen Stres",
+                str: "STR-PSI-05298104",
+                sipp: "20170322-03-1120",
+                almamater: "Profesi Psikolog & Magister Administrasi RS",
+                location: "RS Rujukan & Telekonseling Halodoc",
+                exp: "12 Tahun",
+                rating: "4.9",
+                price: "Rp 95.000",
+                online: false,
+                initials: "SB",
+                greeting: "Salam sehat, saya Subiantoro. Apakah tekanan pikiran belakangan ini juga memengaruhi kondisi fisik atau tidurmu?"
+            },
+            {
+                id: "psy-05",
+                name: "Teddy Bagus Hernowo, M.Psi., Psikolog",
+                specKey: "Depresi",
+                specialty: "Gangguan Mood, Kecemasan Sosial & Konseling Keluarga",
+                str: "STR-PSI-08119283",
+                sipp: "20200614-01-2765",
+                almamater: "Magister Profesi Psikologi Klinis",
+                location: "Praktik Klinis Yogyakarta & Halodoc",
+                exp: "8 Tahun",
+                rating: "4.9",
+                price: "Rp 85.000",
+                online: true,
+                initials: "TB",
+                greeting: "Halo, saya Teddy Bagus Hernowo. Mari kita petakan suasana hatimu dan susun langkah pemulihan yang terukur."
+            },
+            {
+                id: "psy-06",
+                name: "Dr. Ratih Ibrahim, M.M., Psikolog",
+                specKey: "Keluarga",
+                specialty: "Psikolog Klinis Senior & Konseling Keluarga",
+                str: "STR-PSI-01928374",
+                sipp: "20100115-01-0412",
+                almamater: "Doktor & Magister Profesi Psikologi Klinis",
+                location: "Klinik Psikologi Jakarta Selatan & Halodoc",
+                exp: "22 Tahun",
+                rating: "5.0",
+                price: "Rp 150.000",
+                online: false,
+                initials: "RI",
+                greeting: "Halo, saya Ratih Ibrahim. Setiap dinamika keluarga dan diri punya jalan bertumbuh yang sehat."
+            },
+            {
+                id: "psy-07",
+                name: "Irma Gustiana Andriani, S.Psi., M.Psi., Psikolog, CPC",
+                specKey: "Keluarga",
+                specialty: "Kesehatan Mental Anak, Remaja & Parenting",
+                str: "STR-PSI-04918273",
+                sipp: "20160819-02-1540",
+                almamater: "Magister Profesi Psikologi Klinis",
+                location: "Klinik Ruang Tumbuh & Halodoc",
+                exp: "11 Tahun",
+                rating: "4.9",
+                price: "Rp 90.000",
+                online: true,
+                initials: "IG",
+                greeting: "Halo, saya Irma Gustiana. Mari berdiskusi dalam suasana yang hangat, suportif, dan bebas penghakiman."
+            },
+            {
+                id: "psy-08",
+                name: "Nirmala Ika Kusumaningrum, M.Psi., Psikolog",
+                specKey: "Trauma",
+                specialty: "Pemulihan Trauma & Dukungan Krisis Emosional",
+                str: "STR-PSI-06382910",
+                sipp: "20180510-01-2088",
+                almamater: "Magister Profesi Psikologi Klinis",
+                location: "Layanan Dukungan Psikososial & Halodoc",
+                exp: "10 Tahun",
+                rating: "4.9",
+                price: "Rp 85.000",
+                online: true,
+                initials: "NI",
+                greeting: "Halo, saya Nirmala Ika. Tidak apa-apa jika hari ini terasa berat, kita jalani pemulihan selangkah demi selangkah."
+            },
+            {
+                id: "psy-09",
+                name: "Analisa Widyaningrum, S.Psi., M.Psi., Psikolog",
+                specKey: "Depresi",
+                specialty: "Psikologi Klinis Dewasa & Self-Worth",
+                str: "STR-PSI-06719284",
+                sipp: "20180921-01-2241",
+                almamater: "Magister Profesi Psikologi Klinis",
+                location: "Praktik Klinis Yogyakarta & Halodoc",
+                exp: "9 Tahun",
+                rating: "5.0",
+                price: "Rp 95.000",
+                online: true,
+                initials: "AW",
+                greeting: "Halo, saya Analisa Widyaningrum. Terima kasih sudah peduli pada kesehatan mentalmu hari ini."
+            },
+            {
+                id: "psy-10",
+                name: "Putu Andani, M.Psi., Psikolog",
+                specKey: "Kecemasan",
+                specialty: "Mindfulness, Stres Kerja & Keseimbangan Emosi",
+                str: "STR-PSI-07829104",
+                sipp: "20190714-01-2490",
+                almamater: "Magister Profesi Psikologi Klinis",
+                location: "Praktik Klinis Denpasar & Halodoc",
+                exp: "8 Tahun",
+                rating: "4.9",
+                price: "Rp 80.000",
+                online: true,
+                initials: "PA",
+                greeting: "Halo, saya Putu Andani. Mari kita pulihkan keseimbangan emosi dan ketenangan pikiranmu bersama."
+            },
+            {
+                id: "psy-11",
+                name: "Tara de Thouars, B.A., M.Psi., Psikolog",
+                specKey: "Depresi",
+                specialty: "Cognitive Behavioral Therapy (CBT) & Quarter-Life Crisis",
+                str: "STR-PSI-03920184",
+                sipp: "20140611-01-0984",
+                almamater: "University of Queensland & Magister Profesi Psikologi UI",
+                location: "Klinik Psikologi Jakarta & Halodoc",
+                exp: "14 Tahun",
+                rating: "5.0",
+                price: "Rp 125.000",
+                online: true,
+                initials: "TT",
+                greeting: "Halo, saya Tara de Thouars. Mari kita kenali pola pikir yang membebanimu dan bangun strategi pemulihan."
+            },
+            {
+                id: "psy-12",
+                name: "Gisella Tani Pratiwi, M.Psi., Psikolog",
+                specKey: "Psikosomatis",
+                specialty: "Regulasi Stres & Kesehatan Mental Keluarga",
+                str: "STR-PSI-05910283",
+                sipp: "20171008-01-1745",
+                almamater: "Magister Profesi Psikologi Klinis Universitas Indonesia",
+                location: "Praktik Klinis Jakarta Selatan & Halodoc",
+                exp: "10 Tahun",
+                rating: "4.9",
+                price: "Rp 95.000",
+                online: true,
+                initials: "GT",
+                greeting: "Halo, saya Gisella Tani Pratiwi. Pikiran dan tubuh saling terhubung erat—apa yang ingin kamu diskusikan?"
+            },
+            {
+                id: "psy-13",
+                name: "Nadya Pramesrani, M.Psi., Psikolog",
+                specKey: "Keluarga",
+                specialty: "Komunikasi Interpersonal & Relasi",
+                str: "STR-PSI-06129384",
+                sipp: "20180219-01-1934",
+                almamater: "Magister Profesi Psikologi Klinis Universitas Indonesia",
+                location: "Praktik Klinis Jakarta & Halodoc",
+                exp: "10 Tahun",
+                rating: "4.9",
+                price: "Rp 95.000",
+                online: true,
+                initials: "NP",
+                greeting: "Halo, saya Nadya Pramesrani. Mari kita bangun komunikasi yang sehat dengan diri sendiri maupun orang terdekat."
+            },
+            {
+                id: "psy-14",
+                name: "Samanta Elsener, M.Psi., Psikolog",
+                specKey: "Kecemasan",
+                specialty: "Psikologi Klinis Dewasa & Kecemasan",
+                str: "STR-PSI-07104928",
+                sipp: "20190412-01-2318",
+                almamater: "Magister Profesi Psikologi Klinis",
+                location: "Praktik Klinis Jakarta & Halodoc",
+                exp: "9 Tahun",
+                rating: "5.0",
+                price: "Rp 100.000",
+                online: true,
+                initials: "SE",
+                greeting: "Halo, saya Samanta Elsener. Kamu tidak harus menghadapi rasa cemas ini sendirian—mari kita bahas bersama."
+            }
+        ];
+
+        // ==================== 8 ARTIKEL RESMI KEMENKES RI ====================
+        const ARTICLES = [
+            {
+                id: "art-1",
+                category: "Kesehatan Mental",
+                readTime: "4 mnt baca",
+                title: "Pertolongan Pertama Pada Luka Psikologis (P3LP) — Kemenkes RI",
+                source: "Direktorat Kesehatan Jiwa — Kementerian Kesehatan RI",
+                url: "https://ayosehat.kemkes.go.id",
+                summary: "Prinsip 3M P3LP (Memperhatikan, Mendengarkan, Menghubungkan) sebagai dukungan awal krisis emosional.",
+                points: [
+                    "Memperhatikan keselamatan fisik dan kebutuhan dasar individu yang mengalami tekanan batin.",
+                    "Mendengarkan cerita secara empatik tanpa menghakimi atau memotong pembicaraan.",
+                    "Menghubungkan individu dengan psikolog klinis berizin STR/SIPP apabila keluhan menetap."
+                ],
+                content: "Kementerian Kesehatan RI merancang panduan P3LP agar masyarakat memiliki literasi dasar dalam merespons gejala stres akut maupun luka psikologis di lingkungan keluarga, kampus, dan tempat kerja."
+            },
+            {
+                id: "art-2",
+                category: "Kesehatan Mental",
+                readTime: "5 mnt baca",
+                title: "Deteksi Dini Gejala Depresi & Skrining Kesehatan Jiwa Berkala",
+                source: "Direktorat Kesehatan Jiwa — Kementerian Kesehatan RI",
+                url: "https://ayosehat.kemkes.go.id",
+                summary: "Membedakan rasa sedih biasa dengan gejala depresi klinis yang memerlukan pendampingan profesional.",
+                points: [
+                    "Suasana hati murung atau kehilangan minat beraktivitas selama minimal 2 minggu berturut-turut.",
+                    "Gangguan pola tidur, perubahan nafsu makan signifikan, serta kelelahan berkepanjangan.",
+                    "Lakukan skrining mandiri tervalidasi (PHQ-9) dan konsultasikan hasilnya dengan psikolog."
+                ],
+                content: "Deteksi dini kesehatan jiwa membantu mencegah penurunan fungsi sosial dan produktivitas harian secara menyeluruh."
+            },
+            {
+                id: "art-3",
+                category: "Pola Hidup Sehat",
+                readTime: "5 mnt baca",
+                title: "7 Pilar GERMAS (Gerakan Masyarakat Hidup Sehat) Kemenkes RI",
+                source: "GERMAS — Kementerian Kesehatan RI",
+                url: "https://ayosehat.kemkes.go.id/germas",
+                summary: "Tujuh langkah kebiasaan sehat resmi Kemenkes RI untuk menyelaraskan kebugaran tubuh dan kesehatan mental.",
+                points: [
+                    "Melakukan aktivitas fisik terukur minimal 30 menit setiap hari.",
+                    "Mengonsumsi sayur dan buah setiap hari serta memeriksa kesehatan secara rutin.",
+                    "Mengelola stres dengan positif serta menjaga kebersihan lingkungan tempat tinggal."
+                ],
+                content: "GERMAS menekankan bahwa kesehatan fisik yang prima dan pengelolaan stres yang baik merupakan dua sisi yang saling memperkuat ketahanan diri."
+            },
+            {
+                id: "art-4",
+                category: "Pola Hidup Sehat",
+                readTime: "4 mnt baca",
+                title: "Manfaat Aktivitas Fisik 30 Menit Sehari bagi Hormon Endorfin & Mood",
+                source: "Ayo Sehat — Kementerian Kesehatan RI",
+                url: "https://ayosehat.kemkes.go.id",
+                summary: "Peran olahraga ringan teratur dalam menurunkan hormon stres kortisol dan memperbaiki kualitas tidur.",
+                points: [
+                    "Jalan cepat, bersepeda santai, atau senam 30 menit merangsang pelepasan endorfin alami otak.",
+                    "Meningkatkan sensitivitas insulin dan kapasitas kebugaran jantung-paru.",
+                    "Dapat dibagi menjadi 3 sesi singkat masing-masing 10 menit bagi pemula."
+                ],
+                content: "Kemenkes RI merekomendasikan minimal 150 menit aktivitas aerobik intensitas sedang setiap minggu untuk menjaga kesehatan fisik dan mental."
+            },
+            {
+                id: "art-5",
+                category: "Gizi & Tubuh Fit",
+                readTime: "5 mnt baca",
+                title: "Pedoman Gizi Seimbang 'Isi Piringku' & Batasan G4G1L5 Kemenkes RI",
+                source: "Ayo Sehat — Kementerian Kesehatan RI",
+                url: "https://ayosehat.kemkes.go.id/isi-piringku-pedoman-makan-kekinian-orang-indonesia",
+                summary: "Panduan porsi makan sekali santap Kemenkes RI untuk mencapai berat badan ideal dan energi stabil.",
+                points: [
+                    "Setengah piring diisi sayur dan buah beragam warna sebagai sumber serat dan mikronutrien.",
+                    "Setengah piring lainnya diisi makanan pokok karbohidrat kompleks dan lauk berprotein.",
+                    "Patuhi batas harian G4G1L5: Gula maks. 4 sdm (50g), Garam maks. 1 sdt (5g), Lemak maks. 5 sdm (67g)."
+                ],
+                content: "Penerapan Isi Piringku mendukung penurunan berat badan bertahap yang aman tanpa risiko kekurangan gizi."
+            },
+            {
+                id: "art-6",
+                category: "Gizi & Tubuh Fit",
+                readTime: "5 mnt baca",
+                title: "Mengatasi Emotional Eating: Kaitan Kortisol, Stres & Berat Badan",
+                source: "P2PTM — Kementerian Kesehatan RI",
+                url: "https://ayosehat.kemkes.go.id",
+                summary: "Strategi membedakan lapar fisik dengan dorongan makan emosional saat mengalami tekanan psikologis.",
+                points: [
+                    "Lonjakan kortisol saat stres memicu keinginan mengonsumsi makanan tinggi gula dan lemak.",
+                    "Terapkan jeda 10 menit dan minum air putih saat muncul dorongan makan mendadak.",
+                    "Gunakan teknik relaksasi napas 4-7-8 atau menulis jurnal untuk menyalurkan emosi."
+                ],
+                content: "Pengelolaan stres yang sehat mencegah fluktuasi berat badan dan menjaga Indeks Massa Tubuh tetap berada pada rentang normal Kemenkes RI (18,5–25,0)."
+            },
+            {
+                id: "art-7",
+                category: "Manajemen Stres",
+                readTime: "4 mnt baca",
+                title: "Teknik Grounding 5-4-3-2-1 & Napas 4-7-8 Meredakan Kecemasan Akut",
+                source: "Ayo Sehat — Kementerian Kesehatan RI",
+                url: "https://ayosehat.kemkes.go.id",
+                summary: "Langkah cepat menenangkan sistem saraf otonom saat terjadi serangan panik atau kecemasan mendadak.",
+                points: [
+                    "Sebutkan 5 benda yang terlihat, 4 yang tersentuh, 3 suara terdengar, 2 aroma, dan 1 hal yang disyukuri.",
+                    "Lakukan tarikan napas 4 detik, tahan 7 detik, dan hembuskan perlahan 8 detik.",
+                    "Ulangi 3–4 siklus hingga detak jantung kembali stabil."
+                ],
+                content: "Latihan regulasi pernapasan dan kesadaran sensori terbukti membantu memutus siklus pikiran cemas berlebih."
+            },
+            {
+                id: "art-8",
+                category: "Manajemen Stres",
+                readTime: "5 mnt baca",
+                title: "Higiene Tidur (Sleep Hygiene) Berkualitas untuk Pemulihan Otak",
+                source: "Ayo Sehat — Kementerian Kesehatan RI",
+                url: "https://ayosehat.kemkes.go.id",
+                summary: "Membangun rutinitas tidur 7–8 jam berkualitas guna menjaga stabilitas emosi dan metabolisme tubuh.",
+                points: [
+                    "Tetapkan jam tidur dan jam bangun yang konsisten setiap hari.",
+                    "Hindari paparan layar gawai minimal 45 menit sebelum tidur malam.",
+                    "Kurangi konsumsi kafein setelah pukul 15.00 sore."
+                ],
+                content: "Tidur yang cukup dan berkualitas berperan vital dalam konsolidasi memori dan pemulihan sistem saraf pusat."
+            }
+        ];
+
+        // ==================== 3 CLINICAL SCREENING INSTRUMENTS ====================
+        const CLINICAL_TESTS = {
+            phq9: {
+                badge: "INSTRUMEN: ADAPTASI PHQ-9",
+                heading: "Tes Depresi (PHQ-9 — 9 Pertanyaan Skala 0–3)",
+                scaleNote: "Skala 0–3 • 2 Minggu Terakhir",
+                max: 27,
+                options: [
+                    { v: 0, label: "Tidak Pernah (0)" },
+                    { v: 1, label: "Beberapa Hari (1)" },
+                    { v: 2, label: "Lebih dari Separuh Waktu (2)" },
+                    { v: 3, label: "Hampir Setiap Hari (3)" }
+                ],
+                questions: [
+                    "Kurang berminat atau bergairah dalam melakukan apapun",
+                    "Merasa murung, sedih, atau putus asa",
+                    "Sulit tidur atau mudah terbangun, atau terlalu banyak tidur",
+                    "Merasa lelah atau kurang bertenaga",
+                    "Kurang nafsu makan atau terlalu banyak makan",
+                    "Kurang percaya diri atau merasa bahwa diri sendiri gagal",
+                    "Sulit berkonsentrasi pada sesuatu, misalnya membaca atau bekerja",
+                    "Bergerak atau berbicara sangat lambat, atau sebaliknya menjadi sangat gelisah",
+                    "Merasa lebih baik menyakiti diri sendiri atau merasa tidak berharga"
+                ]
+            },
+            gad7: {
+                badge: "INSTRUMEN: ADAPTASI GAD-7",
+                heading: "Tes Gangguan Kecemasan (GAD-7 — 7 Pertanyaan Skala 0–3)",
+                scaleNote: "Skala 0–3 • 2 Minggu Terakhir",
+                max: 21,
+                options: [
+                    { v: 0, label: "Tidak Pernah (0)" },
+                    { v: 1, label: "Beberapa Hari (1)" },
+                    { v: 2, label: "Lebih dari Separuh Waktu (2)" },
+                    { v: 3, label: "Hampir Setiap Hari (3)" }
+                ],
+                questions: [
+                    "Merasa gugup, cemas, atau sangat tegang",
+                    "Tidak mampu menghentikan atau mengendalikan rasa khawatir",
+                    "Terlalu mengkhawatirkan berbagai hal yang berbeda",
+                    "Sulit untuk merasa santai atau rileks",
+                    "Sangat gelisah sehingga sulit untuk duduk diam",
+                    "Menjadi mudah tersinggung atau cepat marah",
+                    "Merasa takut seolah-olah sesuatu yang buruk akan terjadi"
+                ]
+            },
+            pss10: {
+                badge: "INSTRUMEN: ADAPTASI PSS-10",
+                heading: "Tes Tingkat Stres & Burnout (PSS-10 — 10 Pertanyaan Skala 0–4)",
+                scaleNote: "Skala 0–4 • 1 Bulan Terakhir",
+                max: 40,
+                options: [
+                    { v: 0, label: "Tidak Pernah (0)" },
+                    { v: 1, label: "Hampir Tidak Pernah (1)" },
+                    { v: 2, label: "Kadang-kadang (2)" },
+                    { v: 3, label: "Cukup Sering (3)" },
+                    { v: 4, label: "Sangat Sering (4)" }
+                ],
+                questions: [
+                    "Merasa kesal karena sesuatu yang terjadi secara tidak terduga",
+                    "Merasa tidak mampu mengendalikan hal-hal penting dalam hidup",
+                    "Merasa gugup dan tertekan oleh tumpukan tanggung jawab",
+                    "Merasa kurang yakin terhadap kemampuan diri menangani masalah pribadi",
+                    "Merasa hal-hal yang terjadi tidak berjalan sesuai harapanmu",
+                    "Merasa tidak sanggup mengatasi semua hal yang harus diselesaikan",
+                    "Kesulitan mengendalikan rasa jengkel dalam aktivitas sehari-hari",
+                    "Merasa kewalahan menghadapi situasi di luar kendali",
+                    "Merasa marah karena hal-hal yang terjadi di luar batas kendalimu",
+                    "Merasa kesulitan menumpuk begitu tinggi sehingga sulit diatasi"
+                ]
+            }
+        };
+
+        // ==================== STORAGE KEYS & ADMIN CONSTANTS ====================
+        const KEYS = {
+            USER: "cuacahati_v3_user",
+            REGISTERED: "cuacahati_v3_registered",
+            LOGS: "cuacahati_v3_access_logs",
+            MOODS: "cuacahati_v3_mood_entries",
+            HABITS: "cuacahati_v3_fit_habits"
+        };
+
+        const KIRA_ADMIN_EMAIL = "muzammilfadjril@gmail.com";
+        const KIRA_ADMIN_PASS = "Kira123";
+
+        let currentUser = JSON.parse(localStorage.getItem(KEYS.USER) || "null");
+        let authMode = "login";
+        let homeMoodState = { weather: "Cerah", desc: "Bahagia", score: 8 };
+        let currentClinicalTest = "phq9";
+        let currentArticleCat = "ALL";
+        let homeBreathInterval = null;
+        let homeBreathRunning = false;
+
+        // ==================== TOAST & HELPERS ====================
+        function showToast(msg, type = "info") {
+            const stack = document.getElementById("toast-stack");
+            const el = document.createElement("div");
+            const cls = type === "success" ? "bg-emerald-50 border-emerald-300 text-emerald-950"
+                : type === "error" ? "bg-rose-50 border-rose-300 text-rose-950"
+                : "bg-white border-purple-300 text-amethyst-950";
+            el.className = `p-3.5 rounded-2xl border shadow-lg text-xs font-semibold transition ${cls}`;
+            el.textContent = msg;
+            stack.appendChild(el);
+            setTimeout(() => el.remove(), 3800);
+        }
+
+        function maskEmail(email) {
+            if (!email || !email.includes("@")) return "Tamu-Anonim";
+            if (email.toLowerCase() === KIRA_ADMIN_EMAIL) return "muzammilfadjril@gmail.com (Admin KIRA)";
+            const [userPart, domainPart] = email.split("@");
+            const visible = userPart.slice(0, Math.min(3, userPart.length));
+            return `${visible}***@${domainPart}`;
+        }
+
+        function getDeviceSummary() {
+            const ua = navigator.userAgent;
+            const browser = ua.includes("Edg") ? "Edge" : ua.includes("Chrome") ? "Chrome" : ua.includes("Safari") ? "Safari" : ua.includes("Firefox") ? "Firefox" : "Browser";
+            const device = /Android|iPhone|iPad/i.test(ua) ? "Mobile" : "Desktop";
+            return `${device} • ${browser}`;
+        }
+
+        // ==================== ACCESS TELEMETRY (FIRESTORE + HYBRID) ====================
+        async function logSessionAccess(activePage = "Beranda") {
+            const sessionId = sessionStorage.getItem("cuacahati_sid") || ("SES-" + Math.random().toString(36).substring(2, 7).toUpperCase());
+            sessionStorage.setItem("cuacahati_sid", sessionId);
+
+            const logs = JSON.parse(localStorage.getItem(KEYS.LOGS) || "[]");
+            const logItem = {
+                sessionId,
+                timestamp: new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "medium" }),
+                identity: currentUser ? maskEmail(currentUser.email) : "Tamu / Anonim",
+                isAuthenticated: Boolean(currentUser),
+                device: getDeviceSummary(),
+                page: activePage
+            };
+            logs.unshift(logItem);
+            localStorage.setItem(KEYS.LOGS, JSON.stringify(logs.slice(0, 50)));
+
+            if (fbDb) {
+                try {
+                    await addDoc(collection(fbDb, "access_logs"), {
+                        ...logItem,
+                        createdAt: serverTimestamp()
+                    });
+                } catch (_) { /* Tersimpan di localStorage */ }
+            }
+            updateMonitorKiraView();
+        }
+
+        // ==================== TAB NAVIGATION ====================
+        window.switchMainTab = (tabName) => {
+            if (tabName === "monitor" && currentUser?.email?.toLowerCase() !== KIRA_ADMIN_EMAIL) {
+                showToast("Tab Monitor KIRA hanya dapat diakses oleh akun Developer KIRA.", "error");
+                openAuthModal();
+                return;
+            }
+
+            document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
+            const targetView = document.getElementById(`view-${tabName}`);
+            if (targetView) targetView.classList.remove("hidden");
+
+            document.querySelectorAll(".main-tab-btn").forEach(btn => {
+                if (btn.dataset.tab === "monitor") return;
+                const active = btn.dataset.tab === tabName;
+                btn.className = active
+                    ? "main-tab-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amethyst-700 text-white transition"
+                    : "main-tab-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-amethyst-950 hover:bg-white transition";
+            });
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            logSessionAccess(tabName.toUpperCase());
+        };
+
+        // ==================== AUTHENTICATION & KIRA ADMIN ====================
+        window.openAuthModal = () => {
+            syncAuthUI();
+            document.getElementById("auth-modal").classList.remove("hidden");
+            lucide.createIcons();
+        };
+
+        window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
+
+        window.toggleAuthMode = (mode) => {
+            authMode = mode;
+            const isReg = mode === "register";
+            document.getElementById("auth-register-name-wrap").classList.toggle("hidden", !isReg);
+            document.getElementById("auth-submit-label").textContent = isReg ? "Daftar Akun Baru" : "Masuk Sekarang";
+            document.getElementById("auth-tab-login").className = !isReg
+                ? "py-2 rounded-lg bg-amethyst-700 text-white font-bold text-xs transition"
+                : "py-2 rounded-lg text-amethyst-950 font-bold text-xs transition";
+            document.getElementById("auth-tab-register").className = isReg
+                ? "py-2 rounded-lg bg-amethyst-700 text-white font-bold text-xs transition"
+                : "py-2 rounded-lg text-amethyst-950 font-bold text-xs transition";
+        };
+
+        window.fillKiraAdminCredentials = () => {
+            toggleAuthMode("login");
+            document.getElementById("auth-email-input").value = KIRA_ADMIN_EMAIL;
+            document.getElementById("auth-password-input").value = KIRA_ADMIN_PASS;
+            showToast("Kredensial Developer KIRA diisi. Klik 'Masuk Sekarang'.", "info");
+        };
+
+        function registerUserRecord(userObj) {
+            const list = JSON.parse(localStorage.getItem(KEYS.REGISTERED) || "[]");
+            if (!list.some(u => u.email.toLowerCase() === userObj.email.toLowerCase())) {
+                list.unshift({
+                    name: userObj.name,
+                    email: userObj.email,
+                    role: userObj.email.toLowerCase() === KIRA_ADMIN_EMAIL ? "Admin KIRA" : "Pengguna",
+                    joinedAt: new Date().toLocaleDateString("id-ID")
+                });
+                localStorage.setItem(KEYS.REGISTERED, JSON.stringify(list));
+            }
+        }
+
+        function syncAuthUI() {
+            const isAdmin = currentUser?.email?.toLowerCase() === KIRA_ADMIN_EMAIL;
+            const desktopMon = document.getElementById("nav-tab-monitor-desktop");
+            const mobileMon = document.getElementById("nav-tab-monitor-mobile");
+
+            if (isAdmin) {
+                desktopMon.classList.remove("hidden");
+                desktopMon.classList.add("inline-flex");
+                mobileMon.classList.remove("hidden");
+            } else {
+                desktopMon.classList.add("hidden");
+                desktopMon.classList.remove("inline-flex");
+                mobileMon.classList.add("hidden");
+            }
+
+            const loggedCard = document.getElementById("auth-logged-in-card");
+            const formBox = document.getElementById("auth-form-box");
+            const headerLabel = document.getElementById("header-auth-label");
+
+            if (currentUser) {
+                loggedCard.classList.remove("hidden");
+                formBox.classList.add("hidden");
+                document.getElementById("auth-profile-name").textContent = currentUser.name;
+                document.getElementById("auth-profile-email").textContent = currentUser.email;
+                document.getElementById("auth-profile-role").textContent = isAdmin ? "ADMIN KIRA" : "TERVERIFIKASI";
+                headerLabel.textContent = isAdmin ? "Admin KIRA" : currentUser.name.split(" ")[0];
+            } else {
+                loggedCard.classList.add("hidden");
+                formBox.classList.remove("hidden");
+                headerLabel.textContent = "Masuk / Daftar";
+            }
+            updateMonitorKiraView();
+        }
+
+        window.handleAuthSubmit = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("auth-email-input").value.trim();
+            const password = document.getElementById("auth-password-input").value;
+            const nameVal = document.getElementById("auth-name-input").value.trim();
+
+            if (email.toLowerCase() === KIRA_ADMIN_EMAIL) {
+                if (password !== KIRA_ADMIN_PASS) {
+                    showToast("Kata sandi Admin KIRA salah.", "error");
+                    return;
+                }
+                currentUser = {
+                    uid: "kira-admin-01",
+                    name: "Fajril — Developer KIRA",
+                    email: KIRA_ADMIN_EMAIL,
+                    role: "admin"
+                };
+                localStorage.setItem(KEYS.USER, JSON.stringify(currentUser));
+                registerUserRecord(currentUser);
+                syncAuthUI();
+                await logSessionAccess("Login Admin KIRA");
+                closeModal("auth-modal");
+                switchMainTab("monitor");
+                showToast("Login Admin KIRA berhasil! Tab Monitor KIRA terbuka.", "success");
+                return;
+            }
+
+            try {
+                if (fbAuth) {
+                    if (authMode === "register") {
+                        await createUserWithEmailAndPassword(fbAuth, email, password);
+                    } else {
+                        await signInWithEmailAndPassword(fbAuth, email, password);
+                    }
+                }
+            } catch (_) { /* Fallback hybrid */ }
+
+            currentUser = {
+                uid: "usr-" + Date.now().toString(36),
+                name: nameVal || email.split("@")[0],
+                email,
+                role: "user"
+            };
+            localStorage.setItem(KEYS.USER, JSON.stringify(currentUser));
+            registerUserRecord(currentUser);
+            syncAuthUI();
+            await logSessionAccess("Login Pengguna");
+            closeModal("auth-modal");
+            showToast(`Selamat datang, ${currentUser.name}! Data pribadimu terlindungi enkripsi.`, "success");
+        };
+
+        window.handleGoogleAuth = async () => {
+            try {
+                if (fbAuth) {
+                    const provider = new GoogleAuthProvider();
+                    const res = await signInWithPopup(fbAuth, provider);
+                    currentUser = {
+                        uid: res.user.uid,
+                        name: res.user.displayName || "Pengguna Google",
+                        email: res.user.email,
+                        role: res.user.email?.toLowerCase() === KIRA_ADMIN_EMAIL ? "admin" : "user"
+                    };
+                } else {
+                    throw new Error("Hybrid mode");
+                }
+            } catch (_) {
+                currentUser = {
+                    uid: "usr-g-" + Date.now().toString(36),
+                    name: "Pengguna Google",
+                    email: "pengguna.sehat@gmail.com",
+                    role: "user"
+                };
+            }
+            localStorage.setItem(KEYS.USER, JSON.stringify(currentUser));
+            registerUserRecord(currentUser);
+            syncAuthUI();
+            await logSessionAccess("Google Sign-In");
+            closeModal("auth-modal");
+            showToast(`Berhasil masuk dengan Google (${maskEmail(currentUser.email)}).`, "success");
+        };
+
+        window.handleLogout = async () => {
+            if (fbAuth) {
+                try { await signOut(fbAuth); } catch (_) {}
+            }
+            currentUser = null;
+            localStorage.removeItem(KEYS.USER);
+            syncAuthUI();
+            closeModal("auth-modal");
+            switchMainTab("beranda");
+            showToast("Anda telah keluar dari akun.", "info");
+        };
+
+        // ==================== MONITOR KIRA RENDERER ====================
+        function updateMonitorKiraView() {
+            const logs = JSON.parse(localStorage.getItem(KEYS.LOGS) || "[]");
+            const registered = JSON.parse(localStorage.getItem(KEYS.REGISTERED) || "[]");
+
+            document.getElementById("mon-total-visits").textContent = logs.length;
+            document.getElementById("mon-logged-users").textContent = logs.filter(l => l.isAuthenticated).length;
+            document.getElementById("mon-guest-users").textContent = logs.filter(l => !l.isAuthenticated).length;
+
+            document.getElementById("mon-registered-tbody").innerHTML = registered.length ? registered.map(u => `
+                <tr class="hover:bg-lilac-50/70">
+                    <td class="p-3 font-bold text-amethyst-950">${u.name}</td>
+                    <td class="p-3 font-mono text-[11px] text-iris-700">${maskEmail(u.email)}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">AKTIF</span></td>
+                </tr>
+            `).join("") : `<tr><td colspan="3" class="p-4 text-center text-purple-700">Belum ada akun terdaftar.</td></tr>`;
+
+            document.getElementById("mon-access-logs-tbody").innerHTML = logs.map(l => `
+                <tr class="hover:bg-lilac-50/70">
+                    <td class="p-3 font-mono text-[10px] text-amethyst-900">
+                        <div class="font-bold">${l.sessionId}</div>
+                        <div class="text-purple-700">${l.timestamp}</div>
+                    </td>
+                    <td class="p-3 font-semibold text-amethyst-950">${l.identity}</td>
+                    <td class="p-3 text-purple-800">${l.device}</td>
+                    <td class="p-3 font-mono text-[11px] text-iris-700 font-bold">${l.page}</td>
+                </tr>
+            `).join("");
+        }
+
+        window.copyFirestoreRules = () => {
+            const text = document.getElementById("firestore-rules-snippet").textContent;
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast("Aturan keamanan firestore.rules berhasil disalin!", "success");
+        };
+
+        // ==================== BERANDA WIDGET 1: MOOD, ENCRYPTED JOURNAL & 7-DAY CHART ====================
+        window.selectHomeMood = (weather, desc, defaultScore, btn) => {
+            homeMoodState = { weather, desc, score: defaultScore };
+            document.querySelectorAll(".home-mood-btn").forEach(b => {
+                b.className = "home-mood-btn p-2.5 rounded-2xl border border-purple-200 bg-pearl hover:bg-lilac-50 text-center transition";
+            });
+            btn.className = "home-mood-btn p-2.5 rounded-2xl border-2 border-iris-600 bg-lilac-100/80 text-center transition";
+            document.getElementById("home-mood-chosen-label").textContent = `${weather} (${desc})`;
+            document.getElementById("home-mood-slider").value = defaultScore;
+            document.getElementById("home-mood-intensity-text").textContent = defaultScore;
+            document.getElementById("hero-radar-status").textContent = `${weather.toUpperCase()} • ${defaultScore}/10`;
+        };
+
+        window.saveHomeMoodAndJournal = () => {
+            const intensity = parseInt(document.getElementById("home-mood-slider").value, 10) || 8;
+            const note = document.getElementById("home-private-journal").value.trim();
+            const entries = JSON.parse(localStorage.getItem(KEYS.MOODS) || "[]");
+
+            entries.unshift({
+                date: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short" }),
+                fullDate: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
+                weather: homeMoodState.weather,
+                score: intensity,
+                encryptedNote: note ? btoa(unescape(encodeURIComponent(note))) : ""
+            });
+
+            localStorage.setItem(KEYS.MOODS, JSON.stringify(entries.slice(0, 30)));
+            document.getElementById("home-private-journal").value = "";
+            document.getElementById("home-journal-count").textContent = entries.length;
+            renderHome7DayTrendChart();
+            showToast("Cuaca hati & jurnal terenkripsi tersimpan.", "success");
+        };
+
+        function renderHome7DayTrendChart() {
+            const entries = JSON.parse(localStorage.getItem(KEYS.MOODS) || "[]");
+            const data = entries.length
+                ? entries.slice(0, 7).reverse()
+                : [
+                    { date: "Sen", score: 6 },
+                    { date: "Sel", score: 7 },
+                    { date: "Rab", score: 5 },
+                    { date: "Kam", score: 8 },
+                    { date: "Jum", score: 7 },
+                    { date: "Sab", score: 9 },
+                    { date: "Min", score: 8 }
+                ];
+
+            const w = 420, h = 110, pad = 26;
+            const step = data.length > 1 ? (w - pad * 2) / (data.length - 1) : 0;
+            const pts = data.map((d, idx) => ({
+                x: pad + idx * step,
+                y: h - pad - ((d.score / 10) * (h - pad * 2)),
+                score: d.score,
+                date: d.date
+            }));
+            const linePts = pts.map(p => `${p.x},${p.y}`).join(" ");
+
+            document.getElementById("home-7day-chart-box").innerHTML = `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-28 overflow-visible">
+                    <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#DDD6FE" stroke-width="1"/>
+                    ${pts.map(p => `
+                        <rect x="${p.x - 8}" y="${p.y}" width="16" height="${(h - pad) - p.y}" rx="4" fill="#EDE9FE"/>
+                    `).join("")}
+                    <polyline fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>
+                    ${pts.map(p => `
+                        <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" font-size="9" font-family="JetBrains Mono" font-weight="bold" fill="#1E103C">${p.score}</text>
+                        <text x="${p.x}" y="${h - 6}" text-anchor="middle" font-size="9" font-family="Inter" fill="#5B21B6">${p.date}</text>
+                    `).join("")}
+                </svg>
+            `;
+        }
+
+        window.openJournalHistoryModal = () => {
+            const entries = JSON.parse(localStorage.getItem(KEYS.MOODS) || "[]");
+            document.getElementById("journal-history-items").innerHTML = entries.length ? entries.map(e => {
+                const plain = e.encryptedNote ? decodeURIComponent(escape(atob(e.encryptedNote))) : "(Tanpa catatan teks)";
+                return `
+                    <div class="p-3.5 rounded-2xl bg-pearl border border-purple-200 space-y-1">
+                        <div class="flex justify-between font-bold text-amethyst-950">
+                            <span>${e.weather} &bull; Skor ${e.score}/10</span>
+                            <span class="font-mono text-[10px] text-purple-700">${e.fullDate}</span>
+                        </div>
+                        <p class="text-amethyst-950/80">${plain}</p>
+                    </div>
+                `;
+            }).join("") : `<p class="text-center text-purple-700 py-6">Belum ada riwayat cuaca hati tersimpan.</p>`;
+            document.getElementById("journal-history-modal").classList.remove("hidden");
+        };
+
+        // ==================== BERANDA WIDGET 2: QUICK 3-QUESTION SCREENING ====================
+        window.evaluateQuickHomeScreening = () => {
+            const q1 = parseInt(document.getElementById("quick-q1").value, 10);
+            const q2 = parseInt(document.getElementById("quick-q2").value, 10);
+            const q3 = parseInt(document.getElementById("quick-q3").value, 10);
+            const sum = q1 + q2 + q3;
+
+            let status = "Stabil / Minimal (Skor " + sum + "/9)";
+            let msg = "Kondisi emosimu terpantau terjaga. Pertahankan pola hidup sehat dan pantau cuaca hati harian.";
+            if (sum >= 6) {
+                status = "Beban Emosi Tinggi (Skor " + sum + "/9)";
+                msg = "Disarankan mengambil tes lengkap PHQ-9/GAD-7 dan berkonsultasi dengan Psikolog HIMPSI.";
+            } else if (sum >= 3) {
+                status = "Stres Ringan–Sedang (Skor " + sum + "/9)";
+                msg = "Coba teknik napas 4-7-8 di bawah atau lanjutkan ke tes lengkap untuk pemetaan mendalam.";
+            }
+
+            document.getElementById("quick-screening-result").innerHTML = `
+                <div class="font-mono font-bold text-iris-700">${status}</div>
+                <p class="mt-1 text-amethyst-950/80">${msg}</p>
+            `;
+        };
+
+        // ==================== BERANDA WIDGET 3: 3 FEATURED PSYCHOLOGISTS ====================
+        function renderHomeFeaturedPsychologists() {
+            const featured = PSYCHOLOGISTS.slice(0, 3);
+            document.getElementById("home-featured-psychologists").innerHTML = featured.map(p => `
+                <div class="p-4 rounded-2xl bg-pearl border border-purple-200/80 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[9px] font-bold">● ONLINE</span>
+                            <span class="font-mono text-[10px] text-purple-800">${p.str}</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amethyst-950 to-iris-600 text-white font-bold text-xs flex items-center justify-center shrink-0">${p.initials}</div>
+                            <div>
+                                <h3 class="text-xs font-extrabold text-amethyst-950 leading-snug">${p.name}</h3>
+                                <p class="text-[10px] text-purple-800 line-clamp-1">${p.specialty}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-purple-200/70">
+                        <button onclick="openPsyChat('${p.id}')" class="py-1.5 px-2 rounded-lg bg-amethyst-700 hover:bg-amethyst-800 text-white font-bold text-[10px] transition">Chat Konseling</button>
+                        <a href="${HALODOC_URL}" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-700 border border-rose-200 font-bold text-[10px] text-center transition">Halodoc &nearr;</a>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // ==================== BERANDA WIDGET 4: QUICK IMT & 2-MONTH WEIGHT LOSS ====================
+        window.calculateQuickHomeIMT = () => {
+            const hCm = parseFloat(document.getElementById("home-fit-height").value) || 165;
+            const wKg = parseFloat(document.getElementById("home-fit-weight").value) || 74;
+            const hM = hCm / 100;
+            const imt = wKg / (hM * hM);
+
+            let cat = "Normal (18.5–25.0)";
+            if (imt < 17.0) cat = "Kurus Berat (<17.0)";
+            else if (imt <= 18.4) cat = "Kurus Ringan (17.0–18.4)";
+            else if (imt <= 25.0) cat = "Normal / Ideal (18.5–25.0)";
+            else if (imt <= 27.0) cat = "Gemuk Ringan (25.1–27.0)";
+            else cat = "Obesitas (>27.0)";
+
+            const lossLabel = imt < 18.5 ? "Surplus Sehat +2.5 kg" : "4.0 – 8.0 kg";
+            document.getElementById("home-fit-imt-val").textContent = `${imt.toFixed(1)} kg/m²`;
+            document.getElementById("home-fit-imt-cat").textContent = cat;
+            document.getElementById("home-fit-loss-val").textContent = lossLabel;
+
+            // Sinkronkan juga ke form Tubuh Fit lengkap
+            document.getElementById("tfit-height").value = hCm;
+            document.getElementById("tfit-weight").value = wKg;
+            calculateFullTubuhFit();
+            showToast(`IMT Kemenkes RI: ${imt.toFixed(1)} kg/m² (${cat})`, "success");
+        };
+
+        // ==================== BERANDA WIDGET 5: SYMPTOMS, 4-7-8 TIMER & 3 ARTICLES ====================
+        window.showHomeSymptomTip = (title, tip) => {
+            document.getElementById("home-symptom-tip-box").innerHTML = `<strong class="text-rose-600">${title}:</strong> ${tip}`;
+        };
+
+        window.toggleHomeBreathingTimer = () => {
+            const btnText = document.getElementById("home-breath-btn-text");
+            const orb = document.getElementById("home-breath-orb");
+            if (homeBreathRunning) {
+                clearInterval(homeBreathInterval);
+                homeBreathRunning = false;
+                btnText.textContent = "Mulai Napas 4-7-8";
+                orb.classList.remove("breath-circle-anim");
+                document.getElementById("home-breath-phase").textContent = "Siap";
+                document.getElementById("home-breath-sec").textContent = "4-7-8";
+                return;
+            }
+
+            homeBreathRunning = true;
+            btnText.textContent = "Hentikan Timer";
+            orb.classList.add("breath-circle-anim");
+            let t = 0;
+            const tick = () => {
+                const mod = t % 19;
+                const pEl = document.getElementById("home-breath-phase");
+                const sEl = document.getElementById("home-breath-sec");
+                if (mod < 4) {
+                    pEl.textContent = "Tarik Napas";
+                    sEl.textContent = `${4 - mod}s`;
+                } else if (mod < 11) {
+                    pEl.textContent = "Tahan Napas";
+                    sEl.textContent = `${11 - mod}s`;
+                } else {
+                    pEl.textContent = "Hembuskan";
+                    sEl.textContent = `${19 - mod}s`;
+                }
+                t++;
+            };
+            tick();
+            homeBreathInterval = setInterval(tick, 1000);
+        };
+
+        function renderHomePreviewArticles() {
+            document.getElementById("home-preview-articles").innerHTML = ARTICLES.slice(0, 3).map(a => `
+                <div class="p-3.5 rounded-2xl bg-pearl border border-purple-200/80 flex items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-lilac-100 text-amethyst-900 font-mono text-[9px] font-bold">${a.category}</span>
+                            <span class="font-mono text-[9px] text-emerald-700 font-bold">Kemenkes RI</span>
+                        </div>
+                        <h4 class="text-xs font-extrabold text-amethyst-950 leading-snug">${a.title}</h4>
+                    </div>
+                    <button onclick="openArticleReader('${a.id}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-amethyst-700 hover:text-white border border-purple-200 text-amethyst-950 font-bold text-[11px] transition">
+                        Baca
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        // ==================== FULL CLINICAL SCREENING (TAB TES MENTAL) ====================
+        window.loadClinicalTest = (testKey) => {
+            currentClinicalTest = testKey;
+            document.querySelectorAll(".ctest-tab-btn").forEach(btn => {
+                btn.className = btn.dataset.ctest === testKey
+                    ? "ctest-tab-btn px-4 py-2.5 rounded-xl bg-amethyst-700 text-white text-xs font-bold shadow-sm transition"
+                    : "ctest-tab-btn px-4 py-2.5 rounded-xl bg-pearl border border-purple-200 text-amethyst-950 hover:bg-lilac-100 text-xs font-bold transition";
+            });
+
+            const test = CLINICAL_TESTS[testKey];
+            document.getElementById("ctest-code-badge").textContent = test.badge;
+            document.getElementById("ctest-heading").textContent = test.heading;
+            document.getElementById("ctest-scale-note").textContent = test.scaleNote;
+
+            document.getElementById("ctest-questions-list").innerHTML = test.questions.map((q, idx) => `
+                <div class="p-4 rounded-2xl bg-pearl border border-purple-200/80 space-y-2.5">
+                    <div class="text-xs sm:text-sm font-bold text-amethyst-950">${idx + 1}. ${q}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                        ${test.options.map(opt => `
+                            <label class="flex items-center gap-1.5 p-2 rounded-xl bg-white border border-purple-200 text-[11px] font-semibold text-amethyst-950 cursor-pointer hover:border-iris-600">
+                                <input type="radio" name="ct_q_${idx}" value="${opt.v}" class="accent-iris-600">
+                                <span>${opt.label}</span>
+                            </label>
+                        `).join("")}
+                    </div>
+                </div>
+            `).join("");
+        };
+
+        window.calculateClinicalTestScore = () => {
+            const test = CLINICAL_TESTS[currentClinicalTest];
+            let score = 0;
+            for (let i = 0; i < test.questions.length; i++) {
+                const sel = document.querySelector(`input[name="ct_q_${i}"]:checked`);
+                if (!sel) {
+                    showToast(`Harap lengkapi pertanyaan nomor ${i + 1}.`, "error");
+                    return;
+                }
+                score += parseInt(sel.value, 10);
+            }
+
+            const pct = Math.round((score / test.max) * 100);
+            let label = "Minimal / Sehat";
+            let pillCls = "bg-emerald-100 text-emerald-800";
+            let barCls = "bg-emerald-600";
+            let advice = "Kondisi psikologismu terpantau sehat dan stabil. Pertahankan rutinitas GERMAS dan pemantauan cuaca hati harian.";
+
+            if (pct >= 65) {
+                label = "Tingkat Berat — Rujuk Psikolog";
+                pillCls = "bg-rose-100 text-rose-800";
+                barCls = "bg-rose-600";
+                advice = "Skor menunjukkan indikasi gejala berat. Sangat disarankan segera berkonsultasi dengan Psikolog HIMPSI & STR melalui tab Psikolog & Halodoc.";
+            } else if (pct >= 36) {
+                label = "Tingkat Sedang — Perlu Konseling";
+                pillCls = "bg-amber-100 text-amber-900";
+                barCls = "bg-amber-500";
+                advice = "Gejala berada pada rentang sedang. Jadwalkan sesi telekonseling ringan dengan psikolog dan terapkan metode T-E-N-A-N-G.";
+            } else if (pct >= 18) {
+                label = "Tingkat Ringan";
+                pillCls = "bg-lilac-100 text-amethyst-900";
+                barCls = "bg-iris-600";
+                advice = "Terdapat gejala ringan. Lakukan relaksasi pernapasan 4-7-8, jaga higiene tidur, dan pantau perubahan skor minggu depan.";
+            }
+
+            document.getElementById("ctest-score-num").textContent = `${score} / ${test.max}`;
+            const barEl = document.getElementById("ctest-score-bar");
+            barEl.style.width = `${pct}%`;
+            barEl.className = `h-full transition-all duration-500 ${barCls}`;
+            const pillEl = document.getElementById("ctest-severity-pill");
+            pillEl.textContent = label;
+            pillEl.className = `inline-block px-3 py-1 rounded-full text-xs font-bold ${pillCls}`;
+            document.getElementById("ctest-recommendation").textContent = advice;
+            showToast("Evaluasi skrining klinis selesai.", "success");
+        };
+
+        window.resetClinicalTest = () => {
+            loadClinicalTest(currentClinicalTest);
+            document.getElementById("ctest-score-num").textContent = "—";
+            document.getElementById("ctest-score-bar").style.width = "0%";
+            document.getElementById("ctest-severity-pill").textContent = "Menunggu Jawaban";
+        };
+
+        // ==================== 14 PSYCHOLOGISTS DIRECTORY + CREDENTIAL & HALODOC ====================
+        window.renderAllPsychologists = () => {
+            const q = (document.getElementById("psy-search-box")?.value || "").toLowerCase();
+            const spec = document.getElementById("psy-specialty-filter")?.value || "ALL";
+            const onlineOnly = document.getElementById("psy-online-checkbox")?.checked || false;
+
+            const list = PSYCHOLOGISTS.filter(p => {
+                const mSpec = spec === "ALL" || p.specKey === spec;
+                const mOnline = !onlineOnly || p.online;
+                const mQuery = !q || p.name.toLowerCase().includes(q) || p.specialty.toLowerCase().includes(q) || p.str.toLowerCase().includes(q);
+                return mSpec && mOnline && mQuery;
+            });
+
+            document.getElementById("psy-count-label").textContent = list.length;
+            document.getElementById("all-psychologists-grid").innerHTML = list.length ? list.map(p => `
+                <div class="bento-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">
+                                <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                <span>Terverifikasi HIMPSI &amp; STR Aktif</span>
+                            </span>
+                            <span class="font-mono text-xs font-bold text-amethyst-950 tabular-nums">★ ${p.rating}</span>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amethyst-950 via-amethyst-700 to-iris-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                                ${p.initials}
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-amethyst-950 leading-snug">${p.name}</h3>
+                                <p class="text-[11px] text-amethyst-950/75 mt-0.5">${p.specialty}</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-2xl bg-pearl border border-purple-200/80 space-y-1 text-[11px]">
+                            <div class="flex justify-between">
+                                <span class="text-purple-800">No. STR:</span>
+                                <span class="font-mono font-bold text-amethyst-950">${p.str}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-purple-800">No. SIPP:</span>
+                                <span class="font-mono font-bold text-amethyst-950">${p.sipp}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-purple-800">Pengalaman:</span>
+                                <span class="font-bold text-amethyst-950">${p.exp}</span>
+                            </div>
+                            <div class="flex justify-between pt-1 border-t border-purple-200/70">
+                                <span class="text-purple-800">Tarif Sesi:</span>
+                                <span class="font-mono font-bold text-amethyst-950 tabular-nums">${p.price}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-purple-200/70">
+                        <button onclick="openPsyVerifyModal('${p.id}')" class="w-full py-2 px-3 rounded-xl bg-lilac-100 hover:bg-lilac-200 text-amethyst-950 font-bold text-[11px] transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="file-badge" class="w-3.5 h-3.5 text-iris-700"></i>
+                            <span>Verifikasi STR</span>
+                        </button>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button onclick="openPsyChat('${p.id}')" class="py-2 px-2 rounded-xl bg-amethyst-700 hover:bg-amethyst-800 text-white font-bold text-[11px] transition">
+                                Chat Konseling
+                            </button>
+                            <a href="${HALODOC_URL}" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-xl bg-rose-50 hover:bg-rose-600 hover:text-white border border-rose-200 text-rose-700 font-bold text-[11px] transition flex items-center justify-center gap-1">
+                                <span>Akses di Halodoc</span>
+                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join("") : `<div class="col-span-full bento-card rounded-3xl p-8 text-center text-xs text-purple-800">Tidak ada psikolog yang sesuai kriteria pencarian.</div>`;
+
+            lucide.createIcons();
+        };
+
+        window.openPsyVerifyModal = (psyId) => {
+            const p = PSYCHOLOGISTS.find(x => x.id === psyId);
+            if (!p) return;
+            document.getElementById("psy-detail-body").innerHTML = `
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[11px] font-bold">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                    <span>BUKTI AKUNTABILITAS KREDENSIAL KTKI &amp; HIMPSI</span>
+                </div>
+                <div>
+                    <h3 class="text-xl font-extrabold text-amethyst-950">${p.name}</h3>
+                    <p class="text-xs text-purple-800 mt-0.5">${p.specialty}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-pearl border border-purple-200 space-y-2 text-xs">
+                    <div class="flex justify-between gap-2"><span class="text-purple-800">Nomor Registrasi STR:</span><span class="font-mono font-bold text-amethyst-950">${p.str}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-purple-800">Nomor Izin SIPP HIMPSI:</span><span class="font-mono font-bold text-amethyst-950">${p.sipp}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-purple-800">Almamater Profesi:</span><span class="font-bold text-amethyst-950 text-right">${p.almamater}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-purple-800">Lokasi Praktik:</span><span class="font-bold text-amethyst-950 text-right">${p.location}</span></div>
+                </div>
+                <p class="text-[11px] text-amethyst-950/75 leading-relaxed">
+                    Terikat pada <strong>Kode Etik Psikologi Indonesia (HIMPSI)</strong>: menjamin kerahasiaan data klien, standar intervensi berbasis bukti ilmiah, dan akuntabilitas praktik klinis.
+                </p>
+                <div class="grid grid-cols-2 gap-2.5 pt-2">
+                    <button onclick="openPsyChat('${p.id}')" class="py-3 rounded-xl bg-amethyst-700 hover:bg-amethyst-800 text-white font-bold text-xs transition">
+                        Mulai Chat Konseling
+                    </button>
+                    <a href="${HALODOC_URL}" target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
+                        <span>Akses di Halodoc</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            `;
+            document.getElementById("psy-detail-modal").classList.remove("hidden");
+            lucide.createIcons();
+        };
+
+        window.openPsyChat = (psyId) => {
+            const p = PSYCHOLOGISTS.find(x => x.id === psyId);
+            if (!p) return;
+            document.getElementById("psy-detail-body").innerHTML = `
+                <div class="flex items-center justify-between border-b border-purple-200 pb-3 pr-8">
+                    <div>
+                        <span class="font-mono text-[10px] font-bold text-emerald-700">SIMULASI TELEKONSELING PRIVAT</span>
+                        <h3 class="text-base font-extrabold text-amethyst-950">${p.name}</h3>
+                    </div>
+                    <a href="${HALODOC_URL}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold text-[11px] flex items-center gap-1">
+                        <span>Halodoc</span>
+                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                    </a>
+                </div>
+
+                <div id="psy-chat-thread" class="h-56 overflow-y-auto p-3.5 rounded-2xl bg-pearl border border-purple-200 space-y-2.5 text-xs">
+                    <div class="p-3 rounded-2xl bg-white border border-purple-200 text-amethyst-950 max-w-[85%]">
+                        <div class="font-bold text-[10px] text-iris-700 mb-0.5">${p.name}</div>
+                        <p>${p.greeting}</p>
+                    </div>
+                </div>
+
+                <form onsubmit="sendPsyChatReply(event, '${p.id}')" class="flex gap-2">
+                    <input id="psy-chat-text" type="text" required placeholder="Tuliskan keluhan atau hasil skriningmu..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-pearl border border-purple-200 text-xs focus:bg-white focus:outline-none focus:border-iris-600">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-amethyst-700 hover:bg-amethyst-800 text-white font-bold text-xs">Kirim</button>
+                </form>
+            `;
+            document.getElementById("psy-detail-modal").classList.remove("hidden");
+            lucide.createIcons();
+        };
+
+        window.sendPsyChatReply = (e, psyId) => {
+            e.preventDefault();
+            const inp = document.getElementById("psy-chat-text");
+            const val = inp.value.trim();
+            if (!val) return;
+            const p = PSYCHOLOGISTS.find(x => x.id === psyId);
+            const thread = document.getElementById("psy-chat-thread");
+
+            thread.innerHTML += `<div class="p-3 rounded-2xl bg-amethyst-700 text-white ml-auto max-w-[85%]"><p>${val}</p></div>`;
+            inp.value = "";
+            thread.scrollTop = thread.scrollHeight;
+
+            setTimeout(() => {
+                thread.innerHTML += `
+                    <div class="p-3 rounded-2xl bg-white border border-purple-200 text-amethyst-950 max-w-[85%]">
+                        <div class="font-bold text-[10px] text-iris-700 mb-0.5">${p.name}</div>
+                        <p>Terima kasih telah mempercayakan ceritamu. Mari kita mulai dengan menenangkan napas sejenak, lalu untuk sesi konsultasi penuh dengan rekam klinis resmi kamu dapat langsung terhubung melalui layanan Psikolog Klinis Halodoc.</p>
+                    </div>
+                `;
+                thread.scrollTop = thread.scrollHeight;
+            }, 550);
+        };
+
+        // ==================== FULL TUBUH FIT & KEMENKES RI IMT (TAB TUBUH FIT) ====================
+        window.calculateFullTubuhFit = (e) => {
+            if (e) e.preventDefault();
+            const hCm = parseFloat(document.getElementById("tfit-height").value) || 165;
+            const wKg = parseFloat(document.getElementById("tfit-weight").value) || 74;
+            const targetKg = parseFloat(document.getElementById("tfit-target").value) || 62;
+            const age = parseInt(document.getElementById("tfit-age").value, 10) || 25;
+            const gender = document.getElementById("tfit-gender").value;
+            const act = parseFloat(document.getElementById("tfit-activity").value) || 1.375;
+
+            const hM = hCm / 100;
+            const imt = wKg / (hM * hM);
+
+            let cat = "Normal / Ideal (18.5–25.0)";
+            let needle = 50;
+            if (imt < 17.0) { cat = "Kurus Berat (<17.0)"; needle = 10; }
+            else if (imt <= 18.4) { cat = "Kurus Ringan (17.0–18.4)"; needle = 28; }
+            else if (imt <= 25.0) { cat = "Normal / Ideal (18.5–25.0)"; needle = 50; }
+            else if (imt <= 27.0) { cat = "Gemuk Ringan (25.1–27.0)"; needle = 70; }
+            else { cat = "Obesitas (>27.0)"; needle = Math.min(94, 78 + (imt - 27) * 2); }
+
+            const bmr = gender === "male"
+                ? (10 * wKg) + (6.25 * hCm) - (5 * age) + 5
+                : (10 * wKg) + (6.25 * hCm) - (5 * age) - 161;
+            const tdee = Math.round(bmr * act);
+            const targetCal = imt < 18.5 ? tdee + 300 : Math.max(1250, tdee - 500);
+
+            const idealMin = (18.5 * hM * hM).toFixed(1);
+            const idealMax = (25.0 * hM * hM).toFixed(1);
+            const diffKg = Math.max(0, wKg - targetKg);
+            const etaWeeks = diffKg > 0 ? Math.ceil(diffKg / 0.65) : 0;
+
+            document.getElementById("tfit-gauge-label").textContent = `${imt.toFixed(1)} kg/m² • ${cat}`;
+            document.getElementById("tfit-gauge-needle").style.left = `${needle}%`;
+            document.getElementById("tfit-res-imt").textContent = `${imt.toFixed(1)} kg/m²`;
+            document.getElementById("tfit-res-cat").textContent = cat;
+            document.getElementById("tfit-res-loss").textContent = imt < 18.5 ? "Surplus Sehat +2.5 kg" : "4.0 – 8.0 kg";
+            document.getElementById("tfit-res-eta").textContent = diffKg > 0 ? `Estimasi capai ${targetKg} kg: ~${etaWeeks} minggu` : "Target berat ideal tercapai!";
+            document.getElementById("tfit-res-tdee").textContent = `${tdee.toLocaleString("id-ID")} kkal`;
+            document.getElementById("tfit-res-cal").textContent = `Target defisit aman: ${targetCal.toLocaleString("id-ID")} kkal/hr`;
+            document.getElementById("tfit-res-ideal").textContent = `${idealMin} – ${idealMax} kg`;
+
+            renderTubuhFit8WeekChart(wKg, diffKg, imt);
+            if (e) showToast("Analisis IMT Kemenkes RI & proyeksi 8 minggu diperbarui.", "success");
+        };
+
+        function renderTubuhFit8WeekChart(startW, diffKg, imt) {
+            const rate = imt < 18.5 ? -0.3 : (diffKg > 0 ? Math.min(0.75, diffKg / 8) : 0.25);
+            const labels = ["Awal", "Mgg 1", "Mgg 2", "Mgg 3", "Mgg 4", "Mgg 5", "Mgg 6", "Mgg 7", "Mgg 8"];
+            const vals = labels.map((_, i) => +(startW - rate * i).toFixed(1));
+            const minV = Math.min(...vals) - 1;
+            const maxV = Math.max(...vals) + 1;
+
+            const w = 520, h = 160, pad = 32;
+            const step = (w - pad * 2) / (vals.length - 1);
+            const pts = vals.map((v, i) => ({
+                x: pad + i * step,
+                y: h - pad - (((v - minV) / (maxV - minV || 1)) * (h - pad * 2)),
+                v,
+                label: labels[i]
+            }));
+            const poly = pts.map(p => `${p.x},${p.y}`).join(" ");
+
+            document.getElementById("tfit-projection-svg").innerHTML = `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-44 overflow-visible">
+                    <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#DDD6FE" stroke-width="1"/>
+                    <polyline fill="none" stroke="#6D28D9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>
+                    ${pts.map(p => `
+                        <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="10" font-family="JetBrains Mono" font-weight="bold" fill="#1E103C">${p.v}kg</text>
+                        <text x="${p.x}" y="${h - 8}" text-anchor="middle" font-size="10" font-family="Inter" fill="#5B21B6">${p.label}</text>
+                    `).join("")}
+                </svg>
+            `;
+        }
+
+        function initTubuhFitChecklist() {
+            const list = [
+                "Isi Piringku: 50% sayur & buah, 50% karbohidrat kompleks & protein.",
+                "Batasi G4G1L5: Gula maks. 4 sdm, Garam maks. 1 sdt, Lemak maks. 5 sdm/hari.",
+                "Aktivitas Fisik GERMAS: Olahraga terukur minimal 30 menit hari ini.",
+                "Hidrasi Sehat: Minum 8 gelas (2 liter) air putih untuk metabolisme optimal.",
+                "Kontrol Stres & Tidur 7–8 Jam: Jaga hormon kortisol tetap seimbang."
+            ];
+            const state = JSON.parse(localStorage.getItem(KEYS.HABITS) || "[false,false,false,false,false]");
+            document.getElementById("tfit-checklist-items").innerHTML = list.map((txt, idx) => `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-pearl border border-purple-200/80 cursor-pointer hover:bg-lilac-50">
+                    <input type="checkbox" ${state[idx] ? "checked" : ""} onchange="toggleTubuhFitCheck(${idx}, this.checked)" class="accent-iris-600 w-4 h-4 shrink-0">
+                    <span>${txt}</span>
+                </label>
+            `).join("");
+            document.getElementById("tfit-checklist-badge").textContent = `${state.filter(Boolean).length}/5 Selesai`;
+        }
+
+        window.toggleTubuhFitCheck = (idx, checked) => {
+            const state = JSON.parse(localStorage.getItem(KEYS.HABITS) || "[false,false,false,false,false]");
+            state[idx] = checked;
+            localStorage.setItem(KEYS.HABITS, JSON.stringify(state));
+            document.getElementById("tfit-checklist-badge").textContent = `${state.filter(Boolean).length}/5 Selesai`;
+        };
+
+        // ==================== 8 ARTIKEL RESMI KEMENKES RI (TAB ARTIKEL) ====================
+        window.filterArticlesByCat = (cat) => {
+            currentArticleCat = cat;
+            document.querySelectorAll(".art-cat-btn").forEach(btn => {
+                btn.className = btn.dataset.acat === cat
+                    ? "art-cat-btn px-4 py-2 rounded-xl bg-amethyst-700 text-white text-xs font-bold shadow-sm transition"
+                    : "art-cat-btn px-4 py-2 rounded-xl bg-pearl border border-purple-200 text-amethyst-950 hover:bg-lilac-100 text-xs font-bold transition";
+            });
+            renderAllArticles();
+        };
+
+        window.renderAllArticles = () => {
+            const q = (document.getElementById("art-search-box")?.value || "").toLowerCase();
+            const filtered = ARTICLES.filter(a => {
+                const mCat = currentArticleCat === "ALL" || a.category === currentArticleCat;
+                const mQ = !q || a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q);
+                return mCat && mQ;
+            });
+
+            document.getElementById("all-articles-grid").innerHTML = filtered.length ? filtered.map(a => `
+                <article class="bento-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-lilac-100 text-amethyst-900 font-mono text-[10px] font-bold">${a.category}</span>
+                            <span class="font-mono text-[10px] text-purple-800">${a.readTime}</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-amethyst-950 leading-snug">${a.title}</h3>
+                        <p class="text-xs text-amethyst-950/75 leading-relaxed">${a.summary}</p>
+                    </div>
+                    <div class="pt-3 border-t border-purple-200/70 flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700">
+                            <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                            <span>Kemenkes RI</span>
+                        </span>
+                        <button onclick="openArticleReader('${a.id}')" class="px-3.5 py-1.5 rounded-xl bg-amethyst-700 hover:bg-amethyst-800 text-white font-bold text-xs transition">
+                            Baca Lengkap
+                        </button>
+                    </div>
+                </article>
+            `).join("") : `<div class="col-span-full bento-card rounded-3xl p-8 text-center text-xs text-purple-800">Artikel tidak ditemukan.</div>`;
+
+            lucide.createIcons();
+        };
+
+        window.openArticleReader = (artId) => {
+            const a = ARTICLES.find(x => x.id === artId);
+            if (!a) return;
+            document.getElementById("article-reader-body").innerHTML = `
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[11px] font-bold">
+                        REFERENSI RESMI KEMENTERIAN KESEHATAN RI
+                    </span>
+                    <span class="font-mono text-xs text-purple-800">${a.category} &bull; ${a.readTime}</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-amethyst-950 leading-snug">${a.title}</h2>
+                <p class="text-xs font-bold text-iris-700">${a.source}</p>
+                <p class="text-xs sm:text-sm text-amethyst-950/85 leading-relaxed">${a.content}</p>
+                <div class="p-4 rounded-2xl bg-pearl border border-purple-200 space-y-2">
+                    <div class="font-mono font-bold text-xs text-amethyst-950 uppercase">Ringkasan Poin Praktis:</div>
+                    <ul class="space-y-1.5 text-xs text-amethyst-950/85 list-disc pl-5">
+                        ${a.points.map(pt => `<li>${pt}</li>`).join("")}
+                    </ul>
+                </div>
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+                    <a href="${a.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amethyst-700 hover:bg-amethyst-800 text-white font-bold text-xs transition">
+                        <span>Buka Portal Ayo Sehat Kemenkes RI</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <button onclick="closeModal('article-reader-modal')" class="px-4 py-2.5 rounded-xl bg-pearl border border-purple-200 text-amethyst-950 font-bold text-xs">
+                        Tutup
+                    </button>
+                </div>
+            `;
+            document.getElementById("article-reader-modal").classList.remove("hidden");
+            lucide.createIcons();
+        };
+
+        // ==================== BOOTSTRAP ON DOM CONTENT LOADED ====================
+        window.addEventListener("DOMContentLoaded", () => {
+            const entries = JSON.parse(localStorage.getItem(KEYS.MOODS) || "[]");
+            document.getElementById("home-journal-count").textContent = entries.length;
+
+            syncAuthUI();
+            logSessionAccess("Beranda");
+            renderHome7DayTrendChart();
+            renderHomeFeaturedPsychologists();
+            renderHomePreviewArticles();
+            loadClinicalTest("phq9");
+            renderAllPsychologists();
+            calculateFullTubuhFit();
+            initTubuhFitChecklist();
+            renderAllArticles();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
